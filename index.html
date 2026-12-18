@@ -215,6 +215,18 @@
   }
   .shot img{width:100%; height:100%; object-fit:cover; display:block}
   .sp{display:block; width:100%; height:100%; background-repeat:no-repeat; background-color:#fff}
+  /* ===== ON Kitchen Lab logo badge — 사진에 로고가 구워지지 않은 카드에만 표시 ===== */
+  .tlogo{
+    position:absolute; left:7px; top:7px; z-index:2; display:block; width:58%; max-width:140px;
+    padding:4px 7px; border-radius:7px; background:rgba(255,255,255,.9);
+    box-shadow:0 1px 3px rgba(15,31,56,.16), 0 0 0 1px rgba(15,31,56,.07);
+    pointer-events:none;
+  }
+  .tlogo > i{display:block; width:100%; aspect-ratio:1354/192; background:url("assets/logo-wordmark-light.png") left center/contain no-repeat}
+  @media (min-width:620px){ .tlogo{left:8px; top:8px} }
+  @media (min-width:900px){ .tlogo{left:10px; top:10px; max-width:150px} }
+  #lbBox{position:relative}
+  #lbBox .tlogo{left:2.6%; top:2.6%; width:30%; max-width:none; padding:1.4% 2%; border-radius:9px}
   .tile.spec .shot img{object-fit:contain}
   .tile.spec{grid-column:1/-1; width:100%; max-width:560px; justify-self:center}
   .tile.spec .shot{aspect-ratio:860/1132}
@@ -812,7 +824,7 @@
   <div class="stage" id="lbStage">
     <button class="navb l" id="lbPrev" type="button" aria-label="이전">‹</button>
     <img id="lbImg" alt="">
-    <div id="lbBox"></div>
+    <div id="lbBox"><span id="lbLogo" class="tlogo" aria-hidden="true"><i></i></span></div>
     <div id="lbPh"></div>
     <button class="navb r" id="lbNext" type="button" aria-label="다음">›</button>
   </div>
@@ -923,6 +935,11 @@ function noteOf(it){ const b = BR[it._b]; return it.o || (it.p > 0 ? b.note : b.
 function priceLabel(it){ return it.p > 0 ? fmt(it.p) + '원' : (it.pl || BR[it._b].nolabel); }
 function specLine(it){ return (it.c ? it.c + ' · ' : '') + (it.s || ''); }
 function modelName(it){ return it.d || (it.t ? '규격표' : it.i); }
+
+/* 사진 파일 안에 ON Kitchen Lab 로고가 이미 들어 있는 브랜드 (가스렌지·세정대·GN팬·규격표).
+   이들 카드에는 배지를 얹지 않고, 나머지(스타리온·화영·유진토스코·킹센스)에만 얹는다. */
+const LOGO_IN_IMG = {cook:1, equip:1, gn:1, spec:1};
+function needsLogo(it){ return !it.t && it.m >= 0 && !LOGO_IN_IMG[it._b]; }
 
 /* ---------- 스프라이트 시트 (한 장에 36칸) · 보이는 타일만 불러오기 ---------- */
 const sheetIO = ('IntersectionObserver' in window)
@@ -1131,6 +1148,7 @@ function tileHTML(it){
     media = '<span class="ph" aria-hidden="true"><i>' + BR[it._b].icon + '</i>' +
       (it.c ? '<b>' + esc(it.c) + '</b>' : '') + '</span>';
   }
+  if(needsLogo(it)) media += '<span class="tlogo" aria-hidden="true"><i></i></span>';
   let priceHTML;
   if(isSpec) priceHTML = '<div class="price na">' + esc(it.sb || '규격·단가 일람표') + '</div>';
   else if(it.p > 0) priceHTML = '<div class="price">' + fmt(it.p) + '<small>원</small></div>';
@@ -1653,6 +1671,8 @@ function paintLB(){
     ph.style.display = 'flex';
     ph.innerHTML = '<i>' + BR[it._b].icon + '</i><b>' + esc(modelName(it)) + '</b><span>제품 사진 준비 중</span>';
   }
+  const lbLogo = $('#lbLogo');
+  if(lbLogo) lbLogo.style.display = needsLogo(it) ? 'block' : 'none';
   $('#lbIdx').textContent = (lbAt + 1) + ' / ' + fmt(lbList.length);
   $('#lbModel').textContent = it.t ? 'SPEC SHEET · 규격·단가표' : modelName(it);
   $('#lbName').textContent = it.n;
