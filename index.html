@@ -104,6 +104,14 @@
   .hbtn.mail{background:rgba(53,214,164,.10); border-color:rgba(53,214,164,.5); color:#35D6A4}
   .hbtn.mail svg{color:#35D6A4}
   .hbtn.mail:active{background:rgba(53,214,164,.2)}
+  .hbtn.share{
+    width:100%; margin-top:9px; min-height:50px; padding:0 12px; gap:7px;
+    background:linear-gradient(135deg,#3B82F6 0%,#2563EB 62%,#1D4ED8 100%);
+    border-color:transparent; color:#fff; font-size:14px; font-weight:800;
+    box-shadow:0 14px 28px -16px rgba(37,99,235,.95);
+  }
+  .hbtn.share:active{filter:brightness(.95)}
+  .hbtn.share .sh-emoji{font-size:16px; line-height:1}
   .sns-toggle{
     width:100%; margin-top:8px; min-height:38px; border-radius:11px; border:1px dashed rgba(255,255,255,.24);
     background:transparent; color:#C9D8EA; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer;
@@ -135,6 +143,7 @@
     .hero-cta{gap:11px}
     .hbtn{min-height:54px; font-size:15px; gap:8px; padding:0 10px}
     .hbtn svg{width:19px; height:19px}
+    .hbtn.share{font-size:15px}
     .sns{grid-template-columns:repeat(3,minmax(0,1fr))}
     .sns a:last-child:nth-child(odd), .sns button:last-child:nth-child(odd){grid-column:auto}
   }
@@ -720,6 +729,7 @@
         <a class="hbtn home" href="https://kitchenplanet365.co.kr" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8a14.5 14.5 0 0 1 0 18.4M12 2.8a14.5 14.5 0 0 0 0 18.4"/></svg>홈페이지</a>
         <a class="hbtn mail" id="mailTo" href="mailto:jung@onkitchenlab.com?subject=%5BON%20Kitchen%20Lab%5D%20%EC%A3%BC%EB%B0%A9%20%EC%84%A4%EB%B9%84%20%EB%AC%B8%EC%9D%98"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="2.8" y="4.8" width="18.4" height="14.4" rx="2.6"/><path d="m3.6 6.6 8.4 6.2 8.4-6.2"/></svg>이메일 보내기</a>
       </div>
+      <button class="hbtn share" id="shareUrl" type="button" title="https://jung-deb.github.io/onkitchen-catalog/"><span class="sh-emoji" aria-hidden="true">📋</span>명함·단가표 공유 주소 복사</button>
       <button class="sns-toggle" id="snsToggle" type="button" aria-expanded="false" aria-controls="sns">
         <span class="stxt">SNS 채널 더보기</span><span class="chev" aria-hidden="true">▾</span>
       </button>
@@ -1565,6 +1575,11 @@ async function copyEmail(){
   if(await writeClip(email)){ toast('📧 이메일 주소를 복사했어요: ' + email); return; }
   openCopyBox(email, '이메일 주소', '아래 주소를 길게 눌러 <b>전체 선택 → 복사</b> 해 주세요.');
 }
+const SHARE_URL = 'https://jung-deb.github.io/onkitchen-catalog/';
+async function copyShareUrl(){
+  if(await writeClip(SHARE_URL)){ toast('카톡 공유 주소가 복사되었습니다!'); return; }
+  openCopyBox(SHARE_URL, '카톡 공유 주소', '자동 복사가 막혀 있어요. 아래 주소가 선택되어 있어요 — 길게 눌러 <b>복사</b>한 뒤 카톡에 붙여넣으세요.');
+}
 
 /* ---------- mailto 폴백 ---------- */
 const MAIL_ADDR = 'jung@onkitchenlab.com';
@@ -1800,6 +1815,7 @@ $('#qKakao').addEventListener('click', copyForKakao);
 $('#mhKakao').addEventListener('click', copyForKakao);
 $('#qClear').addEventListener('click', clearCart);
 $('#mailCopy').addEventListener('click', copyEmail);
+$('#shareUrl').addEventListener('click', copyShareUrl);
 $('#mailTo').addEventListener('click', () => mailWatchStart('top'));
 $('#qMail').addEventListener('click', () => mailWatchStart('quote'));
 $('#mhClose').addEventListener('click', closeMailHelp);
