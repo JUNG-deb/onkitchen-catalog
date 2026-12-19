@@ -183,10 +183,8 @@
 
   .tabbar{min-width:0; margin-top:7px}
   .tabs{
-    display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; padding:1px 2px 2px;
-    -webkit-overflow-scrolling:touch;
+    display:flex; flex-wrap:wrap; gap:6px; padding:1px 2px 2px;
   }
-  .tabs::-webkit-scrollbar{display:none}
   .tab{
     flex:none; display:flex; align-items:center; gap:5px; height:32px; padding:0 11px;
     border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--muted);
@@ -674,6 +672,49 @@
   .fd-chip{color:#FBBF8A; background:rgba(249,115,22,.14); border-color:rgba(249,115,22,.38)}
 }
 
+/* ===== 손안에 주문 (아래 제품 단가표로 바로가기) ===== */
+.orderwrap{max-width:1180px; margin:0 auto; padding:12px 16px 0}
+.orderbanner{
+  display:flex; flex-direction:column; gap:14px; min-width:0;
+  background:var(--surface); border:1px solid var(--line); border-radius:20px;
+  box-shadow:var(--shadow2); padding:18px 18px 16px; text-decoration:none; color:var(--ink);
+  transition:transform .08s, box-shadow .12s, border-color .12s;
+}
+.ob-body{min-width:0}
+.ob-chips{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.ob-chip{
+  display:inline-flex; align-items:center; min-height:26px; padding:3px 10px; border-radius:999px;
+  font-size:11px; font-weight:800; letter-spacing:-.01em; line-height:1.25; white-space:nowrap;
+}
+.ob-chip.ss{font-family:"JetBrains Mono",monospace; font-size:10px; letter-spacing:.14em; background:#FFF2E6; border:1px solid #FBD5B4; color:#B03A0A}
+.ob-chip.free{background:#FFE4CC; border:1px solid #F8B37E; color:#7C2D12}
+.ob-title{margin:9px 0 0; font-size:22px; font-weight:900; letter-spacing:-.03em; line-height:1.15; color:var(--ink)}
+.ob-desc{margin:6px 0 0; font-size:12.5px; font-weight:500; color:var(--muted); line-height:1.55; letter-spacing:-.01em; word-break:keep-all}
+.ob-go{
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  min-height:50px; padding:0 18px; border-radius:14px;
+  background:linear-gradient(135deg,#C2410C 0%,#B23A0B 55%,#9A3412 100%);
+  color:#fff; font-size:15px; font-weight:800; letter-spacing:-.02em; white-space:nowrap;
+  box-shadow:0 14px 26px -16px rgba(154,52,18,.95);
+}
+.ob-go svg{flex:none; width:18px; height:18px; display:block}
+.orderbanner:hover{border-color:var(--tint-line)}
+.orderbanner:active{transform:translateY(1px)}
+.orderbanner:active .ob-go{filter:brightness(.95)}
+.orderbanner:focus-visible{outline:3px solid var(--accent); outline-offset:2px}
+@media (min-width:620px){
+  .orderbanner{flex-direction:row; align-items:center; gap:18px; padding:22px 24px}
+  .ob-body{flex:1 1 auto}
+  .ob-title{font-size:24px}
+  .ob-desc{font-size:13.5px}
+  .ob-go{flex:none; min-height:54px; padding:0 26px; font-size:15.5px}
+}
+@media (min-width:900px){ .orderwrap{padding:16px 16px 0} }
+@media (prefers-color-scheme: dark){
+  .ob-chip.ss{background:rgba(249,115,22,.16); border-color:rgba(249,115,22,.42); color:#FDBA74}
+  .ob-chip.free{background:rgba(249,115,22,.24); border-color:rgba(249,115,22,.5); color:#FFD9B5}
+}
+
 /* ===== 견적서 · 무료 세팅 안내 / 설계 신청 ===== */
 .qbonus{margin-top:10px; border-radius:12px; padding:11px 13px; font-size:12.5px; line-height:1.45; display:flex; gap:7px; align-items:flex-start}
 .qbonus.win{background:linear-gradient(135deg,#FFF6EA,#FFE8CE); border:1px solid #F6C08A; color:#8A4312; font-weight:800}
@@ -769,7 +810,21 @@
   </div>
 </section>
 
-<div class="listhead">
+<section class="orderwrap" aria-label="손안에 주문">
+  <a class="orderbanner" id="orderBanner" href="#pricelist" aria-label="손안에 주문 — 아래 제품 단가표로 바로 이동">
+    <div class="ob-body">
+      <div class="ob-chips">
+        <span class="ob-chip ss">ON KITCHEN LAB</span>
+        <span class="ob-chip free">전 상품 무료배송</span>
+      </div>
+      <div class="ob-title">손안에 주문</div>
+      <p class="ob-desc">6,738종 품목을 바로 담고 견적 · 간편 주문하기</p>
+    </div>
+    <span class="ob-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>단가표 바로 보기</span>
+  </a>
+</section>
+
+<div class="listhead" id="pricelist">
   <div>
     <div class="lk">PRICE LIST · 2026.12</div>
     <h2>제품 단가표 <span id="totalN">6,738종</span></h2>
@@ -1816,6 +1871,19 @@ $('#mhKakao').addEventListener('click', copyForKakao);
 $('#qClear').addEventListener('click', clearCart);
 $('#mailCopy').addEventListener('click', copyEmail);
 $('#shareUrl').addEventListener('click', copyShareUrl);
+const orderBanner = $('#orderBanner'), pricelistEl = $('#pricelist');
+if(orderBanner && pricelistEl){
+  orderBanner.addEventListener('click', e => {
+    e.preventDefault();
+    const top = pricelistEl.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    try { history.replaceState(null, '', '#pricelist'); } catch(_) {}
+    const q = $('#q');
+    if(q && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
+      setTimeout(() => { try { q.focus({ preventScroll: true }); } catch(_) { q.focus(); } }, 500);
+    }
+  });
+}
 $('#mailTo').addEventListener('click', () => mailWatchStart('top'));
 $('#qMail').addEventListener('click', () => mailWatchStart('quote'));
 $('#mhClose').addEventListener('click', closeMailHelp);
