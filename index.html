@@ -100,9 +100,30 @@
   .hero-stat .hs-info{display:flex; flex-direction:column; flex:1; min-width:0; padding-left:11px; border-left:1px solid rgba(255,255,255,.14)}
   .hero-stat .hs-en{font-family:"JetBrains Mono",monospace; font-size:7.5px; font-weight:700; letter-spacing:.16em; color:#FF9A4D; line-height:1.3; white-space:nowrap}
   .hero-stat .hs-sub{margin-top:2px; font-size:10px; font-weight:500; color:#B7C7DA; line-height:1.42; letter-spacing:-.01em; word-break:keep-all}
+  .hero-stat .hs-chip{
+    display:inline-flex; align-items:center; flex:none; margin-left:auto; min-height:22px; padding:2px 9px; border-radius:999px;
+    background:#FF8A3D; border:1px solid #FF8A3D; color:#1A1208;
+    font-size:9.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25; white-space:nowrap;
+    box-shadow:0 6px 14px -8px rgba(255,122,26,.95);
+  }
   .hero-stat:hover{border-color:rgba(255,170,110,.8)}
   .hero-stat:active{transform:translateY(1px)}
   .hero-stat:focus-visible{outline:3px solid #FFD3AE; outline-offset:3px}
+  /* 아주 좁은 폭(≤399px): 6,738종 배지 오른쪽 '전 상품 무료배송' 칩과 설명이 두 줄로 찌그러지지 않게 간격·크기 조정 */
+  @media (max-width:399.98px){
+    .hero-stat{gap:0 9px; padding:9px 11px 9px 12px}
+    .hero-stat .hs-chip{min-height:20px; padding:2px 8px; font-size:9px}
+  }
+  @media (max-width:359.98px){
+    .hero-stat{gap:0 7px; padding:8px 9px 8px 10px}
+    .hero-stat .hs-label{font-size:9px}
+    .hero-stat .hs-num{font-size:19px}
+    .hero-stat .hs-num small{font-size:10px}
+    .hero-stat .hs-info{padding-left:8px}
+    .hero-stat .hs-en{font-size:7px; letter-spacing:.1em}
+    .hero-stat .hs-sub{font-size:9px; line-height:1.4}
+    .hero-stat .hs-chip{min-height:19px; padding:2px 6px; font-size:8px}
+  }
   .hero-side{min-width:0; margin-top:18px}
   .hero-cta{display:grid; grid-template-columns:1fr 1fr; gap:9px}
   .hbtn{
@@ -174,6 +195,7 @@
     .hero-stat .hs-info{flex:none; padding-left:0; border-left:0; margin-top:5px}
     .hero-stat .hs-en{font-size:9.5px; letter-spacing:.22em; line-height:1.35}
     .hero-stat .hs-sub{margin-top:5px; font-size:12px; color:#AFC0D4; line-height:1.5}
+    .hero-stat .hs-chip{margin:8px 0 0; min-height:24px; padding:3px 10px; font-size:10.5px}
     .hero-cta{gap:11px}
     .hbtn{min-height:54px; font-size:15px; gap:8px; padding:0 10px}
     .hbtn svg{width:19px; height:19px}
@@ -193,6 +215,7 @@
     .hero-stat .hs-num small{font-size:14px}
     .hero-stat .hs-en{font-size:8px; letter-spacing:.18em}
     .hero-stat .hs-sub{margin-top:4px; font-size:10.5px; line-height:1.45}
+    .hero-stat .hs-chip{margin-top:6px; min-height:22px; padding:2px 9px; font-size:9.5px}
     .hero-side .orderbanner{padding:14px 14px 13px}
     .hero-side .ob-title{font-size:21px}
   }
@@ -743,18 +766,9 @@
 .orderbanner:active{transform:translateY(1px)}
 .orderbanner:active .ob-go{filter:brightness(.96)}
 .orderbanner:focus-visible{outline:3px solid #FFD3AE; outline-offset:3px}
-.ob-body{min-width:0}
-.ob-chips{display:flex; flex-wrap:wrap; align-items:center; gap:5px 6px}
-.ob-chip{
-  display:inline-flex; align-items:center; min-height:24px; padding:3px 9px; border-radius:999px;
-  font-size:10.5px; font-weight:800; letter-spacing:-.01em; line-height:1.25; white-space:nowrap;
-}
-.ob-chip.ss{font-family:"JetBrains Mono",monospace; font-size:9px; letter-spacing:.11em; background:rgba(255,122,26,.2); border:1px solid rgba(255,138,61,.58); color:#FFD0AC}
-.ob-chip.free{background:#FF8A3D; border:1px solid #FF8A3D; color:#1A1208}
-.ob-title{margin:8px 0 0; display:flex; align-items:center; gap:7px; font-size:22px; font-weight:900; letter-spacing:-.03em; line-height:1.12}
+.ob-title{margin:0; display:flex; align-items:center; gap:7px; font-size:22px; font-weight:900; letter-spacing:-.03em; line-height:1.12}
 .ob-title svg{flex:none; width:19px; height:19px; display:block; color:#FF9A4D; filter:drop-shadow(0 2px 8px rgba(255,122,26,.45))}
 .ob-title-t{background:linear-gradient(92deg,#FFFFFF 0%,#FFE3CA 58%,#FF9A4D 100%); -webkit-background-clip:text; background-clip:text; color:transparent; -webkit-text-fill-color:transparent}
-.ob-desc{margin:5px 0 0; font-size:11.5px; font-weight:500; color:#C3D2E4; line-height:1.5; letter-spacing:-.01em; word-break:keep-all}
 .ob-go{
   display:flex; align-items:center; justify-content:center; gap:7px;
   min-height:46px; padding:0 14px; border-radius:13px;
@@ -779,15 +793,10 @@
   .hero-name small{font-size:10px; letter-spacing:.18em}
   .hero-role{font-size:13px; margin-top:7px}
   .hero-intro{font-size:11.5px; margin-top:5px; line-height:1.55}
-  .orderbanner{grid-column:2; grid-row:1; align-self:stretch; margin:0; gap:8px; padding:12px 12px 12px; border-radius:16px}
-  .orderbanner .ob-go{margin-top:auto}
-  .ob-chips{gap:4px}
-  .ob-chip{font-size:9.5px; min-height:20px; padding:2px 7px}
-  .ob-chip.ss{font-size:8px; letter-spacing:.08em; padding:2px 6px}
-  .ob-title{font-size:19px; gap:5px; margin-top:7px}
+  .orderbanner{grid-column:2; grid-row:1; align-self:stretch; justify-content:center; margin:0; gap:12px; padding:14px 12px; border-radius:16px}
+  .ob-title{font-size:21px; gap:5px}
   .ob-title svg{width:17px; height:17px}
-  .ob-desc{font-size:11px; line-height:1.42; margin-top:4px}
-  .ob-go{min-height:44px; padding:0 8px; gap:5px; border-radius:11px; font-size:13px}
+  .ob-go{min-height:46px; padding:0 8px; gap:5px; border-radius:11px; font-size:13.5px}
   .ob-go svg{width:15px; height:15px}
   .hero-stat{grid-column:1 / -1; grid-row:2; margin:0}
   .hero-cta{grid-column:1 / -1; grid-row:3; margin-top:0; gap:8px}
@@ -803,14 +812,12 @@
   .hero-main{grid-column:1; grid-row:1}
   .hero-side{display:contents}
   .orderbanner{grid-column:2; grid-row:1; align-self:end; margin:0; gap:10px; padding:15px 15px 14px}
+  .hero-stat{grid-column:1 / -1; grid-row:2; margin:0}
   .hero-cta, .hero-side .hbtn.share, .hero-side .sns-toggle, .hero-side .sns{grid-column:1 / -1}
   .hero-side .hbtn.share, .hero-side .sns-toggle, .hero-side .sns{margin-top:0}
   .hero-cta{margin-top:2px}
   .ob-title{font-size:21px}
   .ob-go{min-height:48px}
-  .ob-chips{gap:4px 5px}
-  .ob-chip{font-size:10px; min-height:22px; padding:2px 8px}
-  .ob-chip.ss{font-size:8.5px; letter-spacing:.1em}
 }
 
 /* 태블릿 넓은 폭(672~899px): 6,738종 지표를 왼쪽 소개문구 오른쪽 아래 · 연락 버튼 바로 위 라인에 내려 앉힘 */
@@ -828,6 +835,7 @@
   .hero-stat .hs-info{flex:none; padding-left:0; border-left:0; margin-top:3px}
   .hero-stat .hs-en{font-size:8px; letter-spacing:.18em; line-height:1.35}
   .hero-stat .hs-sub{margin-top:3px; font-size:9.5px; color:#AFC0D4; line-height:1.45; white-space:nowrap}
+  .hero-stat .hs-chip{margin:5px 0 0; min-height:20px; padding:2px 8px; font-size:9px}
 }
 /* Z 폴드6 펼침 폭(672~699px): 소개문구 끝(약 251px)과 지표 왼쪽 선이 닿지 않게 글자를 조금 줄여 자리 확보 */
 @media (min-width:672px) and (max-width:699.98px){
@@ -835,16 +843,14 @@
   .hero-stat .hs-num{font-size:27px}
   .hero-stat .hs-num small{font-size:11px}
   .hero-stat .hs-sub{font-size:9px}
+  .hero-stat .hs-chip{margin-top:4px; padding:2px 7px; font-size:8.5px}
 }
 
 /* PC (900px+): 오른쪽 액션 컬럼, 2×2 버튼 위에 자연스럽게 */
 @media (min-width:900px){
   .hero-side .orderbanner{margin:0 0 11px; padding:15px 16px 14px; gap:10px}
   .hero-side .ob-title{font-size:23px}
-  .hero-side .ob-desc{font-size:12.5px}
   .hero-side .ob-go{min-height:50px; font-size:15px}
-  .hero-side .ob-chip{font-size:11px; min-height:25px; padding:3px 10px}
-  .hero-side .ob-chip.ss{font-size:9.5px}
 }
 
 /* ===== 견적서 · 무료 세팅 안내 / 설계 신청 ===== */
@@ -895,7 +901,7 @@
       <p class="hero-role">상업용 주방 <b>25년</b> <i>·</i> 키친플래너</p>
       <p class="hero-intro">주방 설계와 설비, 위생 관리까지<br>식당 창업의 처음부터 끝까지 함께합니다.</p>
     </div>
-    <a class="hero-stat" id="heroStat" href="#pricelist" aria-label="제품 단가표 6,738종 — 8개 카테고리 통합 단가표로 바로 이동">
+    <a class="hero-stat" id="heroStat" href="#pricelist" aria-label="제품 단가표 6,738종 · 전 상품 무료배송 — 8개 카테고리 통합 단가표로 바로 이동">
       <span class="hs-main">
         <span class="hs-label">제품 단가표</span>
         <span class="hs-num">6,738<small>종</small></span>
@@ -904,19 +910,13 @@
         <span class="hs-en">PRODUCT CATALOG</span>
         <span class="hs-sub">8개 카테고리 통합 단가표<br>실시간 자동 견적 · 간편 주문</span>
       </span>
+      <span class="hs-chip">전 상품 무료배송</span>
     </a>
     <div class="hero-side">
       <a class="orderbanner" id="orderBanner" href="#pricelist" aria-label="손안에 주문 — 아래 제품 단가표로 바로 이동">
-        <div class="ob-body">
-          <div class="ob-chips">
-            <span class="ob-chip ss">ON KITCHEN LAB</span>
-            <span class="ob-chip free">전 상품 무료배송</span>
-          </div>
-          <div class="ob-title">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2.2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/></svg>
-            <span class="ob-title-t">손안에 주문</span>
-          </div>
-          <p class="ob-desc">6,738종 품목을 바로 담고 견적 · 간편 주문하기</p>
+        <div class="ob-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2.2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/></svg>
+          <span class="ob-title-t">손안에 주문</span>
         </div>
         <span class="ob-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>단가표 바로 보기</span>
       </a>
