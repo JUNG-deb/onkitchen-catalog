@@ -781,8 +781,8 @@
 @keyframes obNudge{0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion: reduce){ .orderbanner:hover .ob-go svg{animation:none} }
 
-/* 좁은 분할 창 · Z 폴드6 피클 앱 왼쪽 메뉴 펼침(400~599px): 로고·이름 오른쪽 위 빈 공간에 손안에 주문, 아래는 전체 폭 */
-@media (min-width:400px) and (max-width:599.98px){
+/* 좁은 분할 창 · Z 폴드6 피클 앱 왼쪽 메뉴 펼침 · 일반 세로 모바일(340~599px): 로고·이름 오른쪽 위 빈 공간에 손안에 주문, 아래는 전체 폭 */
+@media (min-width:340px) and (max-width:599.98px){
   .hero{padding-top:calc(env(safe-area-inset-top) + 24px); padding-bottom:24px}
   .hero-in{display:grid; grid-template-columns:minmax(0,1fr) clamp(178px, 47%, 200px); column-gap:12px; row-gap:10px; align-items:start}
   .hero-main{grid-column:1; grid-row:1}
@@ -803,6 +803,44 @@
   .hero-side .hbtn.share{grid-column:1 / -1; grid-row:4; margin-top:0; min-height:48px; font-size:13.5px}
   .hero-side .sns-toggle{grid-column:1 / -1; grid-row:5; margin-top:0}
   .hero-side .sns{grid-column:1 / -1; grid-row:6; margin-top:0}
+}
+
+/* 340~399px (Z 폴드6 커버 등 일반 세로 모바일 360px): 2열 구조는 그대로, 폭에 맞게 크기만 미세 조정 */
+@media (min-width:340px) and (max-width:399.98px){
+  .hero{padding-left:14px; padding-right:14px; padding-top:calc(env(safe-area-inset-top) + 20px); padding-bottom:22px}
+  .hero-in{grid-template-columns:minmax(0,1fr) clamp(140px, 42%, 152px); column-gap:10px; row-gap:9px}
+  .brandlogo{width:min(100%, 178px); margin:0 0 9px -1px}
+  .hero-kicker{font-size:9px; letter-spacing:.11em}
+  .hero-name{font-size:27px; gap:3px 6px; margin-top:3px}
+  .hero-name small{font-size:9px; letter-spacing:.16em}
+  .hero-role{font-size:12px; margin-top:5px}
+  .hero-intro{font-size:11px; margin-top:4px; line-height:1.5}
+  .orderbanner{gap:9px; padding:12px 8px 11px; border-radius:14px}
+  .ob-title{font-size:16.5px; gap:4px; justify-content:center}
+  .ob-title svg{width:14px; height:14px}
+  .ob-go{min-height:42px; padding:0 5px; gap:3px; border-radius:10px; font-size:12px}
+  .ob-go svg{width:12px; height:12px}
+  .hero-cta{gap:8px}
+  .hbtn{min-height:46px; font-size:12.5px; gap:5px; padding:0 6px}
+  .hbtn svg{width:15px; height:15px}
+  .hero-side .hbtn.share{min-height:46px; font-size:13px}
+  .hero-side .sns-toggle{min-height:36px; font-size:11.5px}
+}
+/* 340~359px 초소형 2열: 한 줄 더 빼앗기지 않게 최소한만 더 줄임(320px 이하는 기존 세로 1열 유지) */
+@media (min-width:340px) and (max-width:359.98px){
+  .hero-in{grid-template-columns:minmax(0,1fr) clamp(134px, 44%, 144px); column-gap:8px}
+  .brandlogo{width:min(100%, 150px)}
+  .hero-name{font-size:24px; gap:2px 5px}
+  .hero-name small{font-size:8px; letter-spacing:.1em}
+  .hero-role{font-size:11px}
+  .hero-intro{font-size:10.5px}
+  .orderbanner{padding:11px 6px 10px; gap:8px}
+  .ob-title{font-size:15px; gap:3px}
+  .ob-title svg{width:13px; height:13px}
+  .ob-go{min-height:40px; padding:0 3px; gap:2px; font-size:11px}
+  .ob-go svg{width:11px; height:11px}
+  .hbtn{font-size:12px; gap:4px; padding:0 4px}
+  .hero-side .hbtn.share{font-size:12.5px}
 }
 
 /* 태블릿 · Z 폴드6 펼침 (600~899px): 로고·이름 오른쪽 위 빈 공간에 손안에 주문, 아래는 전체 폭 */
