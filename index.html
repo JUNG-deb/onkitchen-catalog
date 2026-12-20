@@ -84,6 +84,25 @@
   .hero-role b{color:#35D6A4; font-weight:800}
   .hero-role i{font-style:normal; color:#7E94AE; margin:0 2px; font-weight:500}
   .hero-intro{margin:7px 0 0; font-size:12.5px; color:#9FB3C8; line-height:1.65; letter-spacing:-.01em; word-break:keep-all}
+  /* ===== 제품 단가표 6,738종 지표 (히어로) ===== */
+  .hero-stat{
+    display:flex; align-items:center; gap:0 11px; min-width:0;
+    margin:12px 0 0; padding:9px 12px 9px 13px; border-radius:13px;
+    text-decoration:none; color:#fff; cursor:pointer;
+    background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,122,26,.08));
+    border:1px solid rgba(255,138,61,.34);
+    transition:border-color .15s, transform .08s;
+  }
+  .hero-stat .hs-main{display:flex; flex-direction:column; flex:none; min-width:0}
+  .hero-stat .hs-label{font-size:10px; font-weight:700; color:#C7D6E8; letter-spacing:.02em; line-height:1.2}
+  .hero-stat .hs-num{display:flex; align-items:baseline; gap:2px; margin-top:1px; font-size:22px; font-weight:900; line-height:1.08; letter-spacing:-.02em; font-variant-numeric:tabular-nums; color:#fff; white-space:nowrap}
+  .hero-stat .hs-num small{font-size:11.5px; font-weight:800; color:#FF8A3D; letter-spacing:0; margin-left:1px}
+  .hero-stat .hs-info{display:flex; flex-direction:column; flex:1; min-width:0; padding-left:11px; border-left:1px solid rgba(255,255,255,.14)}
+  .hero-stat .hs-en{font-family:"JetBrains Mono",monospace; font-size:7.5px; font-weight:700; letter-spacing:.16em; color:#FF9A4D; line-height:1.3; white-space:nowrap}
+  .hero-stat .hs-sub{margin-top:2px; font-size:10px; font-weight:500; color:#B7C7DA; line-height:1.42; letter-spacing:-.01em; word-break:keep-all}
+  .hero-stat:hover{border-color:rgba(255,170,110,.8)}
+  .hero-stat:active{transform:translateY(1px)}
+  .hero-stat:focus-visible{outline:3px solid #FFD3AE; outline-offset:3px}
   .hero-side{min-width:0; margin-top:18px}
   .hero-cta{display:grid; grid-template-columns:1fr 1fr; gap:9px}
   .hbtn{
@@ -132,20 +151,50 @@
   .sns a:last-child:nth-child(odd), .sns button:last-child:nth-child(odd){grid-column:1/-1}
   @media (min-width:900px){
     .hero{padding-top:calc(env(safe-area-inset-top) + 34px); padding-bottom:32px}
-    .hero-in{display:grid; grid-template-columns:minmax(0,1fr) minmax(320px, 392px); column-gap:56px; align-items:center}
+    .hero-in{display:grid; grid-template-columns:minmax(0,1fr) auto minmax(300px, 392px); column-gap:36px; align-items:center}
+    .hero-main{grid-column:1; grid-row:1}
+    .hero-side{grid-column:3; grid-row:1; margin-top:0}
     .brandlogo{width:300px; margin-bottom:22px}
     .hero-kicker{font-size:11px}
     .hero-name{font-size:46px; gap:12px}
     .hero-name small{font-size:13px}
     .hero-role{font-size:16.5px}
     .hero-intro{font-size:14px; margin-top:8px}
-    .hero-side{margin-top:0}
+    /* 김정일 명함 정보와 손안에 주문 카드 사이 빈 자리: 6,738종 지표 */
+    .hero-stat{
+      grid-column:2; grid-row:1; justify-self:center; align-self:center;
+      display:flex; flex-direction:column; align-items:flex-start; gap:0; margin:0;
+      padding:0 0 0 24px; border:0; border-left:1px solid rgba(255,255,255,.16); border-radius:0; background:none;
+    }
+    .hero-stat:hover{border-color:transparent; border-left-color:rgba(255,170,110,.85)}
+    .hero-stat .hs-main{flex:none}
+    .hero-stat .hs-label{font-size:12px; color:#D7E2F0; letter-spacing:.03em}
+    .hero-stat .hs-num{margin-top:4px; font-size:48px; line-height:1; gap:2px}
+    .hero-stat .hs-num small{font-size:18px}
+    .hero-stat .hs-info{flex:none; padding-left:0; border-left:0; margin-top:5px}
+    .hero-stat .hs-en{font-size:9.5px; letter-spacing:.22em; line-height:1.35}
+    .hero-stat .hs-sub{margin-top:5px; font-size:12px; color:#AFC0D4; line-height:1.5}
     .hero-cta{gap:11px}
     .hbtn{min-height:54px; font-size:15px; gap:8px; padding:0 10px}
     .hbtn svg{width:19px; height:19px}
     .hbtn.share{font-size:15px}
     .sns{grid-template-columns:repeat(3,minmax(0,1fr))}
     .sns a:last-child:nth-child(odd), .sns button:last-child:nth-child(odd){grid-column:auto}
+  }
+  @media (min-width:900px) and (max-width:1099.98px){
+    .hero-in{grid-template-columns:minmax(0,1fr) auto minmax(268px, 316px); column-gap:26px}
+    .brandlogo{width:238px; margin-bottom:18px}
+    .hero-name{font-size:40px}
+    .hero-role{font-size:15px}
+    .hero-intro{font-size:13px}
+    .hero-stat{padding-left:18px}
+    .hero-stat .hs-label{font-size:10.5px}
+    .hero-stat .hs-num{margin-top:3px; font-size:34px}
+    .hero-stat .hs-num small{font-size:14px}
+    .hero-stat .hs-en{font-size:8px; letter-spacing:.18em}
+    .hero-stat .hs-sub{margin-top:4px; font-size:10.5px; line-height:1.45}
+    .hero-side .orderbanner{padding:14px 14px 13px}
+    .hero-side .ob-title{font-size:21px}
   }
 
   /* ===== list head ===== */
@@ -721,7 +770,7 @@
 /* 태블릿 · Z 폴드6 펼침 (600~899px): 로고·이름 오른쪽 위 빈 공간에 손안에 주문, 아래는 전체 폭 */
 @media (min-width:600px) and (max-width:899.98px){
   .hero{padding-top:calc(env(safe-area-inset-top) + 28px); padding-bottom:26px}
-  .hero-in{display:grid; grid-template-columns:minmax(0,1fr) minmax(232px, 268px); column-gap:22px; row-gap:12px; align-items:start}
+  .hero-in{display:grid; grid-template-columns:minmax(0,1fr) minmax(224px, 250px); column-gap:18px; row-gap:12px; align-items:start}
   .hero-main{grid-column:1; grid-row:1}
   .hero-side{display:contents}
   .orderbanner{grid-column:2; grid-row:1; margin:0; gap:10px; padding:15px 15px 14px}
@@ -730,6 +779,30 @@
   .hero-cta{margin-top:2px}
   .ob-title{font-size:21px}
   .ob-go{min-height:48px}
+  .ob-chips{gap:4px 5px}
+  .ob-chip{font-size:10px; min-height:22px; padding:2px 8px}
+  .ob-chip.ss{font-size:8.5px; letter-spacing:.1em}
+}
+
+/* 태블릿 넓은 폭(672~899px): 김정일 이름과 손안에 주문 사이 빈 자리에 6,738종 지표 */
+@media (min-width:672px) and (max-width:899.98px){
+  .hero-stat{
+    grid-column:1; grid-row:1; justify-self:start; align-self:center;
+    display:flex; flex-direction:column; align-items:flex-start; gap:0;
+    margin:12px 0 0 232px; padding:0 0 0 12px; border:0; border-left:1px solid rgba(255,255,255,.16); border-radius:0;
+    background:none;
+  }
+  .hero-stat:hover{border-color:transparent; border-left-color:rgba(255,170,110,.85)}
+  .hero-stat .hs-label{font-size:10px; color:#D7E2F0}
+  .hero-stat .hs-num{margin-top:2px; font-size:30px; line-height:1; gap:1px}
+  .hero-stat .hs-num small{font-size:12px}
+  .hero-stat .hs-info{flex:none; padding-left:0; border-left:0; margin-top:3px}
+  .hero-stat .hs-en{font-size:8px; letter-spacing:.18em; line-height:1.35}
+  .hero-stat .hs-sub{margin-top:3px; font-size:9.5px; color:#AFC0D4; line-height:1.45; white-space:nowrap}
+}
+/* 태블릿 더 넓은 화면(760~899px): 빈 자리 오른쪽(손안에 주문 카드 곁)에 붙여 균형 유지 */
+@media (min-width:760px) and (max-width:899.98px){
+  .hero-stat{justify-self:end; margin-left:0}
 }
 
 /* PC (900px+): 오른쪽 액션 컬럼, 2×2 버튼 위에 자연스럽게 */
@@ -790,6 +863,16 @@
       <p class="hero-role">상업용 주방 <b>25년</b> <i>·</i> 키친플래너</p>
       <p class="hero-intro">주방 설계와 설비, 위생 관리까지<br>식당 창업의 처음부터 끝까지 함께합니다.</p>
     </div>
+    <a class="hero-stat" id="heroStat" href="#pricelist" aria-label="제품 단가표 6,738종 — 8개 카테고리 통합 단가표로 바로 이동">
+      <span class="hs-main">
+        <span class="hs-label">제품 단가표</span>
+        <span class="hs-num">6,738<small>종</small></span>
+      </span>
+      <span class="hs-info">
+        <span class="hs-en">PRODUCT CATALOG</span>
+        <span class="hs-sub">8개 카테고리 통합 단가표<br>실시간 자동 견적 · 간편 주문</span>
+      </span>
+    </a>
     <div class="hero-side">
       <a class="orderbanner" id="orderBanner" href="#pricelist" aria-label="손안에 주문 — 아래 제품 단가표로 바로 이동">
         <div class="ob-body">
@@ -1898,9 +1981,9 @@ $('#mhKakao').addEventListener('click', copyForKakao);
 $('#qClear').addEventListener('click', clearCart);
 $('#mailCopy').addEventListener('click', copyEmail);
 $('#shareUrl').addEventListener('click', copyShareUrl);
-const orderBanner = $('#orderBanner'), pricelistEl = $('#pricelist');
-if(orderBanner && pricelistEl){
-  orderBanner.addEventListener('click', e => {
+const orderBanner = $('#orderBanner'), heroStat = $('#heroStat'), pricelistEl = $('#pricelist');
+if(pricelistEl){
+  [orderBanner, heroStat].filter(Boolean).forEach(el => el.addEventListener('click', e => {
     e.preventDefault();
     const top = pricelistEl.getBoundingClientRect().top + window.scrollY;
     window.scrollTo({ top: top, behavior: 'smooth' });
@@ -1909,7 +1992,7 @@ if(orderBanner && pricelistEl){
     if(q && window.matchMedia('(hover: hover) and (pointer: fine)').matches){
       setTimeout(() => { try { q.focus({ preventScroll: true }); } catch(_) { q.focus(); } }, 500);
     }
-  });
+  }));
 }
 $('#mailTo').addEventListener('click', () => mailWatchStart('top'));
 $('#qMail').addEventListener('click', () => mailWatchStart('quote'));
