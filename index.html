@@ -767,6 +767,35 @@
 @keyframes obNudge{0%,100%{transform:translateY(0)} 50%{transform:translateY(3px)}}
 @media (prefers-reduced-motion: reduce){ .orderbanner:hover .ob-go svg{animation:none} }
 
+/* 좁은 분할 창 · Z 폴드6 피클 앱 왼쪽 메뉴 펼침(400~599px): 로고·이름 오른쪽 위 빈 공간에 손안에 주문, 아래는 전체 폭 */
+@media (min-width:400px) and (max-width:599.98px){
+  .hero{padding-top:calc(env(safe-area-inset-top) + 24px); padding-bottom:24px}
+  .hero-in{display:grid; grid-template-columns:minmax(0,1fr) clamp(178px, 47%, 200px); column-gap:12px; row-gap:10px; align-items:start}
+  .hero-main{grid-column:1; grid-row:1}
+  .hero-side{display:contents}
+  .brandlogo{width:min(100%, 220px); margin:0 0 12px -2px}
+  .hero-kicker{font-size:10px; letter-spacing:.13em}
+  .hero-name{font-size:32px; gap:4px 7px; margin-top:4px}
+  .hero-name small{font-size:10px; letter-spacing:.18em}
+  .hero-role{font-size:13px; margin-top:7px}
+  .hero-intro{font-size:11.5px; margin-top:5px; line-height:1.55}
+  .orderbanner{grid-column:2; grid-row:1; align-self:stretch; margin:0; gap:8px; padding:12px 12px 12px; border-radius:16px}
+  .orderbanner .ob-go{margin-top:auto}
+  .ob-chips{gap:4px}
+  .ob-chip{font-size:9.5px; min-height:20px; padding:2px 7px}
+  .ob-chip.ss{font-size:8px; letter-spacing:.08em; padding:2px 6px}
+  .ob-title{font-size:19px; gap:5px; margin-top:7px}
+  .ob-title svg{width:17px; height:17px}
+  .ob-desc{font-size:11px; line-height:1.42; margin-top:4px}
+  .ob-go{min-height:44px; padding:0 8px; gap:5px; border-radius:11px; font-size:13px}
+  .ob-go svg{width:15px; height:15px}
+  .hero-stat{grid-column:1 / -1; grid-row:2; margin:0}
+  .hero-cta{grid-column:1 / -1; grid-row:3; margin-top:0; gap:8px}
+  .hero-side .hbtn.share{grid-column:1 / -1; grid-row:4; margin-top:0; min-height:48px; font-size:13.5px}
+  .hero-side .sns-toggle{grid-column:1 / -1; grid-row:5; margin-top:0}
+  .hero-side .sns{grid-column:1 / -1; grid-row:6; margin-top:0}
+}
+
 /* 태블릿 · Z 폴드6 펼침 (600~899px): 로고·이름 오른쪽 위 빈 공간에 손안에 주문, 아래는 전체 폭 */
 @media (min-width:600px) and (max-width:899.98px){
   .hero{padding-top:calc(env(safe-area-inset-top) + 28px); padding-bottom:26px}
@@ -884,7 +913,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2.2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/></svg>
             <span class="ob-title-t">손안에 주문</span>
           </div>
-          <p class="ob-desc">6,738종 품목을 바로 담고 견적 · 간편 주문하기</p>
+          <p class="ob-desc">6,738종 품목을 바로 담고 견적 · 간편 주문하기</p>
         </div>
         <span class="ob-go"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m5 12 7 7 7-7"/></svg>단가표 바로 보기</span>
       </a>
