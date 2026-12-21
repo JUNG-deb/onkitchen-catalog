@@ -53,7 +53,9 @@
   .sr{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0}
 
   /* ============================================================
-     헤더 (sticky) — 로고 · 온키친몰 타이틀 · F2C 배지 · 검색 · 장바구니
+     헤더 (sticky) — 로고 · 온키친몰 타이틀 · 검색 · 장바구니
+     · 모바일(<600): 1줄(로고+타이틀+장바구니) + 2줄(검색)
+     · 600px 이상: 로고+타이틀 — 검색 — 장바구니 한 줄 슬림(64px)
      ============================================================ */
   .hd{
     position:sticky; top:0; z-index:80;
@@ -69,7 +71,6 @@
     grid-template-columns:auto minmax(0,1fr) auto;
     grid-template-areas:
       "logo title cart"
-      "badge badge badge"
       "srch srch srch";
     padding:6px 10px 8px 12px;
     max-width:1280px; margin:0 auto;
@@ -92,20 +93,9 @@
     display:flex; align-items:center; justify-content:center; box-shadow:0 0 0 2px #0F2136;
   }
   .hd-cart-n.zero{display:none}
-  .hd-badge{
-    grid-area:badge; display:flex; align-items:center; gap:5px;
-    margin-top:3px; font-size:10px; font-weight:700; color:#FFB067; letter-spacing:-.02em;
-    white-space:nowrap; overflow:hidden; min-width:0;
-  }
-  .hd-badge .hb-main{overflow:hidden; text-overflow:ellipsis; min-width:0}
-  .hd-badge .hb-low{
-    flex:none; font-size:9px; font-weight:900; color:#0D1B2A;
-    background:linear-gradient(135deg,#FFD08F,#FF9A3D); border-radius:999px; padding:2px 6px 3px;
-  }
-  .hd-badge .hb-sim{flex:none; font-size:8.5px; font-weight:800; color:#FFB067; border:1px solid rgba(255,176,103,.55); border-radius:999px; padding:1px 5px; line-height:1.35}
   .hd-srch{
     grid-area:srch; display:flex; align-items:center; gap:4px;
-    margin-top:5px; padding:0 1px 0 12px; height:46px;
+    margin-top:5px; padding:0 1px 0 12px; height:44px;
     border-radius:13px; background:#fff; color:#0F1F38;
     box-shadow:0 6px 16px -10px rgba(0,0,0,.55);
   }
@@ -121,6 +111,7 @@
     font-size:14px; cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;
   }
   @media (max-width:359px){ .hd-title span{display:none} }
+  @media (max-width:399px){ .hd-title span{display:none} }
 
   /* ============================================================
      F2C 슬림 스트립 (헤더 아래 1~2줄 요약 · 높이 44px 내외)
@@ -240,6 +231,7 @@
   .card{display:flex; flex-direction:column; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow)}
   .thumb{display:flex; flex-direction:column; width:100%; padding:0; border:0; background:#fff; overflow:hidden; cursor:pointer; text-align:left}
   .tbar{flex:none; display:flex; align-items:center; height:28px; padding:0 8px; background:#fff; border-bottom:1px solid #EDF1F6}
+  .tbar.blank{border-bottom:0}
   .tbar .tlogo{display:block; width:56%; max-width:120px; pointer-events:none}
   .timg{position:relative; display:block; width:100%; aspect-ratio:1/1; background:#fff; overflow:hidden}
   .timg .sp, .timg .shotimg, .timg .ph{position:absolute; inset:0; width:100%; height:100%}
@@ -257,9 +249,9 @@
   .cprice .cw{font-size:11.5px; font-weight:700; color:var(--ink)}
   .cprice .cvat{font-size:9px; font-weight:700; color:var(--accent2); background:var(--tint); border:1px solid var(--tint-line); border-radius:999px; padding:1px 5px; margin-left:4px; white-space:nowrap}
   .cprice.inq b{font-size:13px; color:var(--muted); font-weight:700}
-  .cctrl{margin-top:6px}
+  .cctrl{margin-top:auto; padding-top:6px}
   .addbtn{
-    width:100%; height:44px; border:0; border-radius:11px; background:var(--accent); color:#fff;
+    width:100%; height:48px; border:0; border-radius:11px; background:var(--accent); color:#fff;
     font-size:13.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer;
     display:flex; align-items:center; justify-content:center; gap:4px;
   }
@@ -588,6 +580,27 @@
     .order-body{padding:12px 14px 20px}
     .o-sec{padding:16px 16px}
   }
+  /* 600px 이상(Z 폴드6 펼침 673px · PC): 헤더 한 줄 — 로고+타이틀 | 검색 | 장바구니 */
+  @media (min-width:600px){
+    .hd-in{
+      grid-template-columns:auto auto minmax(0,1fr) auto;
+      grid-template-areas:"logo title srch cart";
+      column-gap:10px; padding:10px 16px; min-height:64px;
+    }
+    .hd-logo{align-self:center}
+    .hd-logo img{height:28px}
+    .hd-title b{font-size:20px}
+    .hd-title span{font-size:9.5px}
+    .hd-srch{margin-top:0; height:44px; align-self:center; justify-self:end; width:100%; max-width:560px}
+    .hd-cart{align-self:center; width:52px; height:44px}
+  }
+  @media (min-width:600px) and (max-width:759px){
+    .hd-in{column-gap:8px; padding:10px 12px}
+    .hd-logo img{height:26px}
+    .hd-title b{font-size:19px}
+    .hd-title span{display:none}
+    .hd-srch input::placeholder{font-size:13px}
+  }
   @media (min-width:760px){
     .dt-panel{width:min(900px,94vw); max-height:none; border-radius:22px; display:grid; grid-template-columns:360px minmax(0,1fr); grid-template-areas:"img info" "foot foot"; animation:fadein .18s ease; align-self:center}
     #detailLayer{align-items:center; padding:16px}
@@ -616,19 +629,11 @@
     body{padding-bottom:96px}
   }
   @media (min-width:900px){
-    .hd-in{
-      grid-template-columns:auto minmax(0,1fr) minmax(240px,460px) auto;
-      grid-template-areas:"logo title srch cart" "logo badge srch cart";
-      column-gap:12px; padding:8px 20px; align-items:center;
-    }
-    .hd-logo{align-self:center}
+    .hd-in{column-gap:14px; padding:10px 20px}
     .hd-logo img{height:30px}
     .hd-title b{font-size:21px}
     .hd-title span{font-size:10px}
-    .hd-badge{margin-top:1px; font-size:11px}
-    .hd-badge .hb-low{font-size:9.5px}
-    .hd-srch{margin-top:0; height:44px; align-self:center; grid-row:1 / span 2}
-    .hd-cart{align-self:center; width:52px; height:44px}
+    .hd-srch{max-width:620px}
     .biz{padding:14px 20px 16px}
     .biz-h{font-size:14.5px}
     .biz-sub{font-size:11.5px}
@@ -651,11 +656,6 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2.2l2.4 11.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.6L21 8H6"/></svg>
       <span class="hd-cart-n mono zero" id="hdCartN">0</span>
     </button>
-    <div class="hd-badge">
-      <span class="hb-main">온키친몰 · F2C 공장·물류센터 직배송 자사몰</span>
-      <span class="hb-low">🛡️ 최저가 보장</span>
-      <span class="hb-sim">시안</span>
-    </div>
     <div class="hd-srch">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
       <input id="q" type="search" placeholder="상품명 · 모델번호 · 규격 검색 (예: 싱크대 900)" enterkeyhint="search" autocomplete="off" aria-label="상품 검색">
@@ -1078,7 +1078,7 @@ function cardHTML(it){
   const id = esc(it.i), nm = esc(it.n), md = esc(modelName(it));
   return '<article class="card' + (hasP ? '' : ' inq') + '" data-id="' + id + '">' +
     '<button type="button" class="thumb" data-open="' + id + '" aria-label="' + md + ' ' + nm + ' 상세 보기">' +
-      (needsLogo(it) ? '<span class="tbar" aria-hidden="true"><span class="tlogo"><i></i></span></span>' : '') +
+      (needsLogo(it) ? '<span class="tbar" aria-hidden="true"><span class="tlogo"><i></i></span></span>' : '<span class="tbar blank" aria-hidden="true"></span>') +
       '<span class="timg">' + imgHTML(it) +
         (hasP ? '' : '<span class="taginq">' + esc(priceLabel(it)) + '</span>') +
       '</span>' +
