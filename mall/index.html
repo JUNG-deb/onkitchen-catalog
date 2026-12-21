@@ -632,14 +632,16 @@
     .biz-head{margin-bottom:9px}
     .biz-sub{display:inline}
     .biz-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
-    .bz{grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "body" "btn"; align-items:stretch; gap:0; padding:12px 12px 11px}
+    /* 3열 카드: 세로 flex + 버튼 margin-top:auto → Care의 A/S 박스 유무와 무관하게 하단 버튼 3개가 바닥 일자 정렬 */
+    .bz{display:flex; flex-direction:column; align-items:stretch; gap:0; padding:12px 12px 11px}
     .bz::before{top:0; bottom:auto; left:14px; right:14px; width:auto; height:3px; border-radius:0 0 3px 3px}
     .bz-top{align-self:auto; margin:0 0 7px}
     .bz-ico{display:inline-flex}
+    .bz-body{margin-bottom:10px}
     .bz-name{font-size:15.5px; white-space:normal}
     .bz-tag{font-size:11px}
     .bz-desc{font-size:11.5px; line-height:1.5}
-    .bz-btn{margin-top:10px; width:100%; padding:0 12px; font-size:12px}
+    .bz-btn{margin-top:auto; width:100%; padding:0 12px; font-size:12px}
     .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0 14px}
     .tabs{padding:12px 14px 2px}
     .chips{padding:8px 14px 0}
@@ -766,7 +768,7 @@
             <p class="bz-tag">F2C 직배송 · 최저가 보장 자사몰</p>
             <p class="bz-desc">중간 유통 없이 공장·물류센터에서 바로, <b id="bizMallTotal">6,738</b>종 직배송</p>
           </div>
-          <a class="bz-btn" href="#list">지금 보고 있는 몰 <span aria-hidden="true">↓</span></a>
+          <a class="bz-btn" href="#list">온키친몰 바로가기 <span aria-hidden="true">↓</span></a>
         </article>
         <article class="bz care">
           <div class="bz-top"><span class="bz-no mono">03</span><span class="bz-ico" aria-hidden="true">🛡️</span></div>
