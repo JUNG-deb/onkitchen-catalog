@@ -333,6 +333,23 @@
   .sh-head{flex:none; display:flex; align-items:center; gap:8px; padding:10px 10px 10px 14px; border-bottom:1px solid var(--line); background:var(--surface)}
   .sh-head h2{margin:0; flex:1; min-width:0; font-size:16.5px; font-weight:900; letter-spacing:-.02em; display:flex; align-items:baseline; gap:6px; flex-wrap:wrap}
   .sh-head h2 small{font-size:11px; font-weight:600; color:var(--muted); letter-spacing:0}
+  /* 장바구니 전체 비우기 (인라인 2탭 확인: 1탭 → '정말 비울까요?' 3초, 2탭 → 즉시 비우기) */
+  .cart-clear{
+    flex:none; min-height:44px; min-width:104px; padding:0 10px; border-radius:12px;
+    border:1.5px solid rgba(220,38,38,.3); background:rgba(220,38,38,.06); color:#B91C1C;
+    font-size:12px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .cart-clear:active{transform:scale(.98)}
+  .cart-clear.armed{
+    background:linear-gradient(135deg,#DC2626,#B91C1C); border-color:#B91C1C; color:#fff;
+    box-shadow:0 6px 14px -8px rgba(220,38,38,.9);
+  }
+  @media (prefers-color-scheme: dark){
+    .cart-clear{color:#FCA5A5; border-color:rgba(248,113,113,.42); background:rgba(248,113,113,.1)}
+    .cart-clear.armed{color:#fff; background:linear-gradient(135deg,#DC2626,#B91C1C); border-color:#B91C1C}
+  }
 
   /* ---------- 상품 상세 ---------- */
   .dt-panel{position:relative; z-index:1; width:100%; max-width:600px; max-height:94dvh; background:var(--surface); border-radius:22px 22px 0 0; display:flex; flex-direction:column; overflow:hidden; animation:up .22s ease}
@@ -859,8 +876,9 @@
 <div class="layer" id="cartLayer" aria-hidden="true">
   <div class="backdrop" data-close="cart"></div>
   <aside class="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
-    <div class="sh-head">
+    <div class="sh-head cart-head">
       <h2 id="cartTitle">🛒 장바구니</h2>
+      <button type="button" class="cart-clear" id="cartClear" hidden aria-label="장바구니 전체 비우기"><span aria-hidden="true">🗑️</span> 전체 비우기</button>
       <button type="button" class="xbtn" data-close="cart" aria-label="장바구니 닫기">✕</button>
     </div>
     <div class="cart-body" id="cartBody"></div>
@@ -1115,6 +1133,7 @@ function closeLayer(name){
   const el = LAYERS[name]; if(!el || !openState[name]) return;
   el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); openState[name] = false;
   if(name === 'detail') curDetail = null;
+  if(name === 'cart') disarmClear();
   if(!anyOpen()){
     document.body.classList.remove('lock');
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
@@ -1448,11 +1467,45 @@ function sumRowsHTML(o){
     (o.inq ? '<div class="srow inqline"><span>별도 견적 품목</span><b>' + o.inq + '종 (담당자 확인 후 안내)</b></div>' : '') +
     '<div class="srow tot"><span>최종 결제 금액 <small>VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>';
 }
+/* 장바구니 전체 비우기 — 인라인 2탭 확인 (window.confirm 사용하지 않음) */
+let clearArmT = null;
+const CLEAR_IDLE_HTML = '<span aria-hidden="true">🗑️</span> 전체 비우기';
+function disarmClear(){
+  clearTimeout(clearArmT); clearArmT = null;
+  const b = $('#cartClear'); if(!b) return;
+  b.classList.remove('armed');
+  b.innerHTML = CLEAR_IDLE_HTML;
+  b.setAttribute('aria-label', '장바구니 전체 비우기');
+}
+function armClear(){
+  const b = $('#cartClear'); if(!b) return;
+  clearTimeout(clearArmT);
+  b.classList.add('armed');
+  b.textContent = '정말 비울까요?';
+  b.setAttribute('aria-label', '한 번 더 누르면 장바구니를 모두 비웁니다');
+  clearArmT = setTimeout(disarmClear, 3000);
+}
+function clearCart(){
+  clearTimeout(clearArmT); clearArmT = null;
+  qty.clear();
+  persistCart();
+  updateBadges();
+  refreshGridControls();
+  if(curDetail) syncDetailQty();
+  disarmClear();
+  renderCart(false);
+  toast('장바구니를 모두 비웠어요');
+}
 function renderCart(keepScroll){
   const body = $('#cartBody'), foot = $('#cartFoot');
   const st = keepScroll ? body.scrollTop : 0;
   const items = cartItems();
   $('#cartTitle').innerHTML = '🛒 장바구니 <small>온키친몰 · <b>' + items.length + '</b>종</small>';
+  const clr = $('#cartClear');
+  if(clr){
+    if(!items.length){ clr.hidden = true; disarmClear(); }
+    else clr.hidden = false;
+  }
   if(!items.length){
     body.innerHTML = '<div class="cempty"><div class="cempty-i" aria-hidden="true">🛒</div><b>장바구니가 비어 있어요</b><p>온키친몰의 6,738종 주방 설비·규격표를 담아 보세요.<br>전 상품 무료배송 (1개만 사도 무료배송) · VAT 포함</p><button type="button" class="btn2" data-close="cart">상품 보러 가기</button></div>';
     foot.innerHTML = ''; foot.hidden = true;
@@ -1811,6 +1864,14 @@ document.addEventListener('click', e => {
     const inOrder = !!delEl.closest('#orderLayer');
     setQty(delEl.dataset.del, 0);
     if(!(inOrder && kindCount() === 0)) toast(inOrder ? '주문 내역에서 삭제했어요' : '장바구니에서 삭제했어요');
+    return;
+  }
+
+  if(t.closest('#cartClear')){
+    if(kindCount() === 0){ return; }
+    const b = $('#cartClear');
+    if(b && b.classList.contains('armed')) clearCart();
+    else armClear();
     return;
   }
 
