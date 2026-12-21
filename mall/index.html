@@ -550,6 +550,7 @@
     .dt-scroll{display:contents}
     .dt-img{grid-area:img; width:360px; align-self:start}
     .dt-info{grid-area:info; overflow-y:auto; padding:20px 22px 16px; max-height:calc(88vh - 122px)}
+    .dt-top{padding-right:46px}
     .dt-foot{grid-area:foot}
     .dt-info .dt-name{font-size:21px}
     #cartLayer{align-items:stretch; justify-content:flex-end}
@@ -1199,7 +1200,7 @@ function renderDetail(){
       '<h2 class="dt-name">' + esc(it.n) + '</h2>' +
       '<dl class="dt-spec">' + rows.map(r => '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>').join('') + '</dl>' +
       (hasP
-        ? '<div class="dt-price"><b class="mono">' + fmt(it.p) + '</b><span class="won">원</span><span class="dt-vat">VAT 포함 · 무료배송</span></div>'
+        ? '<div class="dt-price"><b class="mono">' + fmt(it.p) + '</b><span class="won">원</span><span class="dt-vat">VAT 포함 가격</span></div>'
         : '<div class="dt-price inq"><b>' + esc(priceLabel(it)) + '</b><span class="dt-vat">별도 견적 — 담아 주시면 담당자가 확인 후 안내드립니다</span></div>') +
       (noteOf(it) ? '<div class="dt-note">' + esc(noteOf(it)) + '</div>' : '') +
       '<ul class="dt-ship">' +
