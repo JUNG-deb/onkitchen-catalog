@@ -437,14 +437,42 @@
   .o-h small{font-size:10.5px; font-weight:600; color:var(--muted)}
   .o-h .olink, .o-h small.sim-note{margin-left:auto}
   .olink{min-height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--soft); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; flex:none}
-  .o-items-head{display:flex; align-items:center; justify-content:space-between; gap:8px}
-  .o-items-head b{font-size:14px; font-weight:900}
-  .o-items-head small{font-size:11.5px; color:var(--muted); margin-left:4px}
-  .o-items-list{margin:0; padding:8px 0 0; list-style:none; display:flex; flex-direction:column; gap:6px; border-top:1px dashed var(--line)}
-  .o-items-list li{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12px}
-  .o-items-list li b{font-weight:700; min-width:0}
-  .o-items-list li b span{color:var(--muted); font-weight:500}
-  .o-items-list li > span{color:var(--muted); white-space:nowrap}
+  .o-items-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 10px 10px 14px; border:1.5px solid var(--tint-line); border-radius:14px; background:linear-gradient(135deg, var(--tint), var(--surface) 88%)}
+  .o-items-head > div{min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:6px; row-gap:1px}
+  .o-items-head b{font-size:17px; font-weight:900; letter-spacing:-.01em; color:var(--ink); white-space:nowrap}
+  .o-items-head small{font-size:15px; font-weight:700; color:var(--ink); opacity:.72; margin-left:0; white-space:nowrap}
+  .o-items-head .olink{min-height:48px; height:48px; padding:0 16px; border-radius:12px; border:2px solid var(--accent); background:var(--surface); color:var(--accent2); font-size:15.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; box-shadow:0 6px 14px -10px rgba(234,88,12,.8)}
+  .o-items-head .olink:active{transform:scale(.98)}
+  .o-items-head .olink[aria-expanded="true"]{background:linear-gradient(135deg,#FF7A1A,#EA580C); border-color:var(--accent2); color:#fff; box-shadow:0 8px 16px -10px rgba(234,88,12,.95)}
+  @media (prefers-color-scheme: dark){
+    .o-items-head .olink{color:var(--accent)}
+    .o-items-head .olink[aria-expanded="true"]{color:#fff}
+  }
+  .o-free{font-size:13.5px; font-weight:600; line-height:1.45; color:var(--muted); background:var(--soft); border:1px solid var(--line); border-radius:11px; padding:9px 11px; word-break:keep-all}
+  .o-free b{font-weight:800}
+  .o-free.on{color:var(--ok); background:rgba(22,163,74,.08); border-color:rgba(22,163,74,.35); font-weight:700}
+  @media (prefers-color-scheme: dark){ .o-free.on{color:#4ADE80} }
+  .o-items-list{margin:0; padding:12px 0 0; list-style:none; display:flex; flex-direction:column; gap:10px; border-top:1px dashed var(--line)}
+  .o-items-list li.oi{display:flex; flex-direction:column; justify-content:flex-start; align-items:stretch; gap:8px; padding:11px 11px 11px 12px; margin:0; border:1px solid var(--line); border-radius:13px; background:var(--soft); font-size:15px; line-height:1.45}
+  .oi-info{flex:1; min-width:0; display:flex; flex-direction:column; gap:5px}
+  .oi-top{display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+  .oi-name{font-size:15px; font-weight:800; color:var(--ink); min-width:0; word-break:keep-all; overflow-wrap:anywhere}
+  .oi-amt{font-size:15.5px; font-weight:800; color:var(--ink); letter-spacing:-.01em; white-space:nowrap; flex:none}
+  .oi-amt.inq{color:var(--muted); font-size:14px; font-weight:700}
+  .oi-meta{display:flex; flex-wrap:wrap; gap:1px 8px; font-size:14px; color:var(--muted); line-height:1.45}
+  .oi-meta .oi-unit{white-space:nowrap}
+  .oi-actions{display:flex; align-items:center; justify-content:space-between; gap:8px}
+  .oi-step{width:auto; flex:none; height:48px; border-radius:11px}
+  .oi-step .sbtn{width:44px; font-size:20px}
+  .oi-step .sqty{min-width:44px; padding:0 4px; font-size:16px}
+  .oi-del{flex:none; min-width:48px; height:48px; padding:0 14px; border-radius:11px; border:1.5px solid var(--line); background:var(--surface); color:var(--err); font-size:14.5px; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:4px; white-space:nowrap}
+  .oi-del:active{background:rgba(220,38,38,.08)}
+  @media (prefers-color-scheme: dark){ .oi-del{color:#F87171} }
+  .o-items-list li.oi-inq .oi-name{font-size:14.5px}
+  @media (min-width: 560px){
+    .o-items-list li.oi{flex-direction:row; align-items:center; gap:12px}
+    .oi-actions{flex:none}
+  }
   .frow{display:flex; flex-direction:column; gap:11px}
   .fld{display:flex; flex-direction:column; gap:6px; min-width:0}
   .fld > span{font-size:12.5px; font-weight:700; color:var(--ink)}
@@ -811,6 +839,7 @@
           <div><b>주문 상품 <span id="oiCnt">0</span>종</b><small>총 <span id="oiQty">0</span>개</small></div>
           <button type="button" class="olink" id="oiToggle" aria-expanded="false">내역 보기 ▾</button>
         </div>
+        <div class="o-free" id="oiFree">💡 500만 원 이상 주문 시 현장 세팅 무료</div>
         <ul class="o-items-list" id="oiList" hidden></ul>
       </div>
 
@@ -1217,6 +1246,13 @@ function setQty(id, n){
   n = Math.max(0, Math.min(999, n | 0));
   if(n === 0) qty.delete(id); else qty.set(id, n);
   persistCart();
+  if(openState.order && kindCount() === 0){
+    const ul = $('#oiList'); if(ul) ul.innerHTML = '';
+    closeLayer('order');
+    refresh(id);
+    toast('주문 상품을 모두 삭제해 주문서를 닫았어요 · 장바구니가 비어 있어요');
+    return;
+  }
   refresh(id);
 }
 function refreshGridControls(){
@@ -1423,11 +1459,36 @@ function renderOrderSummary(){
   $('#ofCntTxt').title = 'VAT 포함 · 전 상품 무료배송';
   $('#oiCnt').textContent = k;
   $('#oiQty').textContent = u;
+  const fs = $('#oiFree');
+  if(fs){
+    fs.classList.toggle('on', t >= FREE_SETUP);
+    fs.innerHTML = t >= FREE_SETUP
+      ? '🎉 500만 원 이상 주문 — <b>현장 무료 세팅</b> 대상'
+      : (t > 0
+        ? '💡 500만 원 이상 주문 시 현장 세팅 무료 <b class="mono">(' + fmt(FREE_SETUP - t) + '원 남음)</b>'
+        : '💡 500만 원 이상 주문 시 현장 세팅 무료');
+  }
   const items = cartItems();
   $('#oiList').innerHTML = items.map(it => {
-    const n = qty.get(it.i) || 0;
-    return '<li><b>' + esc(it.n) + ' <span class="mono">' + esc(modelName(it)) + '</span></b><span>' + (it.p > 0 ? fmt(it.p * n) + '원 (' + n + '개)' : '별도 견적 (' + n + '개)') + '</span></li>';
-  }).join('') + (inq ? '<li><b>별도 견적 품목 ' + inq + '종</b><span>담당자 확인 후 안내</span></li>' : '');
+    const n = qty.get(it.i) || 0, hasP = it.p > 0, nm = esc(it.n), id = esc(it.i);
+    return '<li class="oi" data-id="' + id + '">' +
+      '<div class="oi-info">' +
+        '<div class="oi-top"><b class="oi-name">' + nm + '</b>' +
+          '<span class="oi-amt mono' + (hasP ? '' : ' inq') + '">' + (hasP ? fmt(it.p * n) + '원' : '별도 견적') + '</span></div>' +
+        '<div class="oi-meta"><span class="mono">' + esc(modelName(it)) + '</span>' +
+          (hasP ? '<span class="oi-unit mono">단가 ' + fmt(it.p) + '원</span>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="oi-actions">' +
+        '<div class="step oi-step" role="group" aria-label="' + nm + ' 수량 조절">' +
+          '<button type="button" class="sbtn" data-dec="' + id + '" aria-label="' + nm + ' 수량 줄이기">−</button>' +
+          '<span class="sqty mono" aria-live="polite">' + n + '</span>' +
+          '<button type="button" class="sbtn" data-inc="' + id + '" aria-label="' + nm + ' 수량 늘리기">+</button>' +
+        '</div>' +
+        '<button type="button" class="oi-del" data-del="' + id + '" aria-label="' + nm + ' 삭제">✕ 삭제</button>' +
+      '</div>' +
+    '</li>';
+  }).join('') + (inq ? '<li class="oi oi-inq"><div class="oi-info"><div class="oi-top"><b class="oi-name">별도 견적 품목 ' + inq + '종</b></div><div class="oi-meta"><span class="oi-unit">담당자 확인 후 안내</span></div></div></li>' : '');
 }
 function openOrder(){
   if(kindCount() === 0){ toast('담은 상품이 없어요. 상품을 먼저 담아 주세요'); return; }
@@ -1679,10 +1740,20 @@ document.addEventListener('click', e => {
   if(incEl){ const id = incEl.dataset.inc; setQty(id, (qty.get(id) || 0) + 1); return; }
 
   const decEl = t.closest('[data-dec]');
-  if(decEl){ const id = decEl.dataset.dec; const q = (qty.get(id) || 0) - 1; setQty(id, q); if(q <= 0) toast('장바구니에서 삭제했어요'); return; }
+  if(decEl){
+    const id = decEl.dataset.dec, q = (qty.get(id) || 0) - 1, inOrder = !!decEl.closest('#orderLayer');
+    setQty(id, q);
+    if(q <= 0 && !(inOrder && kindCount() === 0)) toast(inOrder ? '주문 내역에서 삭제했어요' : '장바구니에서 삭제했어요');
+    return;
+  }
 
   const delEl = t.closest('[data-del]');
-  if(delEl){ setQty(delEl.dataset.del, 0); toast('장바구니에서 삭제했어요'); return; }
+  if(delEl){
+    const inOrder = !!delEl.closest('#orderLayer');
+    setQty(delEl.dataset.del, 0);
+    if(!(inOrder && kindCount() === 0)) toast(inOrder ? '주문 내역에서 삭제했어요' : '장바구니에서 삭제했어요');
+    return;
+  }
 
   const dtqEl = t.closest('[data-dtq]');
   if(dtqEl){ dtQty = Math.max(1, Math.min(999, dtQty + parseInt(dtqEl.dataset.dtq, 10))); syncDetailQty(); return; }
