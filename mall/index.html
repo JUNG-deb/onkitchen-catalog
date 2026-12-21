@@ -504,16 +504,36 @@
   .o-h small{font-size:10.5px; font-weight:600; color:var(--muted)}
   .o-h .olink, .o-h small.sim-note{margin-left:auto}
   .olink{min-height:44px; padding:0 12px; border-radius:10px; border:1px solid var(--line); background:var(--soft); color:var(--ink); font-size:12px; font-weight:700; cursor:pointer; flex:none}
-  .o-items-head{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 10px 10px 14px; border:1.5px solid var(--tint-line); border-radius:14px; background:linear-gradient(135deg, var(--tint), var(--surface) 88%)}
-  .o-items-head > div{min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:6px; row-gap:1px}
+  .o-items-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 10px; padding:10px 10px 10px 14px; border:1.5px solid var(--tint-line); border-radius:14px; background:linear-gradient(135deg, var(--tint), var(--surface) 88%)}
+  .o-items-head > .o-items-tit{flex:1 1 auto; min-width:0; display:flex; flex-wrap:wrap; align-items:baseline; column-gap:6px; row-gap:1px}
   .o-items-head b{font-size:17px; font-weight:900; letter-spacing:-.01em; color:var(--ink); white-space:nowrap}
   .o-items-head small{font-size:15px; font-weight:700; color:var(--ink); opacity:.72; margin-left:0; white-space:nowrap}
+  .o-items-btns{display:flex; align-items:center; gap:6px; flex:none; margin-left:auto}
   .o-items-head .olink{min-height:48px; height:48px; padding:0 16px; border-radius:12px; border:2px solid var(--accent); background:var(--surface); color:var(--accent2); font-size:15.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; box-shadow:0 6px 14px -10px rgba(234,88,12,.8)}
   .o-items-head .olink:active{transform:scale(.98)}
   .o-items-head .olink[aria-expanded="true"]{background:linear-gradient(135deg,#FF7A1A,#EA580C); border-color:var(--accent2); color:#fff; box-shadow:0 8px 16px -10px rgba(234,88,12,.95)}
+  /* 주문서 전체 비우기 — 장바구니 #cartClear와 동일한 인라인 2탭 확인 */
+  .o-items-head .oi-clear{
+    flex:none; min-height:48px; height:48px; min-width:104px; padding:0 12px; border-radius:12px;
+    border:1.5px solid rgba(220,38,38,.3); background:rgba(220,38,38,.06); color:#B91C1C;
+    font-size:13.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; cursor:pointer;
+    display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    transition:background .15s, color .15s, border-color .15s;
+  }
+  .o-items-head .oi-clear:active{transform:scale(.98)}
+  .o-items-head .oi-clear.armed{
+    background:linear-gradient(135deg,#DC2626,#B91C1C); border-color:#B91C1C; color:#fff;
+    box-shadow:0 6px 14px -8px rgba(220,38,38,.9);
+  }
+  @media (max-width:559px){
+    .o-items-btns{flex:1 1 100%; margin-left:0}
+    .o-items-head .o-items-btns > button{flex:1 1 0; width:auto; min-width:0; padding:0 8px}
+  }
   @media (prefers-color-scheme: dark){
     .o-items-head .olink{color:var(--accent)}
     .o-items-head .olink[aria-expanded="true"]{color:#fff}
+    .o-items-head .oi-clear{color:#FCA5A5; border-color:rgba(248,113,113,.42); background:rgba(248,113,113,.1)}
+    .o-items-head .oi-clear.armed{color:#fff; background:linear-gradient(135deg,#DC2626,#B91C1C); border-color:#B91C1C}
   }
   .o-free{font-size:13.5px; font-weight:600; line-height:1.45; color:var(--muted); background:var(--soft); border:1px solid var(--line); border-radius:11px; padding:9px 11px; word-break:keep-all}
   .o-free b{font-weight:800}
@@ -919,8 +939,11 @@
     <div class="order-body" id="orderBody">
       <div class="o-sec">
         <div class="o-items-head">
-          <div><b>주문 상품 <span id="oiCnt">0</span>종</b><small>총 <span id="oiQty">0</span>개</small></div>
-          <button type="button" class="olink" id="oiToggle" aria-expanded="false">내역 보기 ▾</button>
+          <div class="o-items-tit"><b>주문 상품 <span id="oiCnt">0</span>종</b><small>총 <span id="oiQty">0</span>개</small></div>
+          <div class="o-items-btns">
+            <button type="button" class="olink" id="oiToggle" aria-expanded="false">내역 보기 ▾</button>
+            <button type="button" class="oi-clear" id="oiClear" aria-label="주문 상품 전체 비우기"><span aria-hidden="true">🗑️</span> 전체 비우기</button>
+          </div>
         </div>
         <div class="o-free" id="oiFree">💡 500만 원 이상 주문 시 현장 세팅 무료</div>
         <ul class="o-items-list" id="oiList" hidden></ul>
@@ -1170,7 +1193,7 @@ function closeLayer(name){
   const el = LAYERS[name]; if(!el || !openState[name]) return;
   el.classList.remove('on'); el.setAttribute('aria-hidden', 'true'); openState[name] = false;
   if(name === 'detail') curDetail = null;
-  if(name === 'cart') disarmClear();
+  if(name === 'cart' || name === 'order') disarmClear();
   if(!anyOpen()){
     document.body.classList.remove('lock');
     if(lastFocus && lastFocus.focus){ try{ lastFocus.focus({preventScroll:true}); }catch(e){} }
@@ -1504,26 +1527,34 @@ function sumRowsHTML(o){
     (o.inq ? '<div class="srow inqline"><span>별도 견적 품목</span><b>' + o.inq + '종 (담당자 확인 후 안내)</b></div>' : '') +
     '<div class="srow tot"><span>최종 결제 금액 <small>VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>';
 }
-/* 장바구니 전체 비우기 — 인라인 2탭 확인 (window.confirm 사용하지 않음) */
-let clearArmT = null;
+/* 전체 비우기 — 인라인 2탭 확인 (장바구니 #cartClear · 주문서 #oiClear 공용, window.confirm 사용하지 않음) */
+let clearArmT = null, clearArmId = null;
 const CLEAR_IDLE_HTML = '<span aria-hidden="true">🗑️</span> 전체 비우기';
+const CLEAR_LABEL = { cartClear: '장바구니 전체 비우기', oiClear: '주문 상품 전체 비우기' };
+const CLEAR_ARM_LABEL = { cartClear: '한 번 더 누르면 장바구니를 모두 비웁니다', oiClear: '한 번 더 누르면 주문 상품을 모두 비웁니다' };
 function disarmClear(){
   clearTimeout(clearArmT); clearArmT = null;
-  const b = $('#cartClear'); if(!b) return;
-  b.classList.remove('armed');
-  b.innerHTML = CLEAR_IDLE_HTML;
-  b.setAttribute('aria-label', '장바구니 전체 비우기');
+  const ids = clearArmId ? [clearArmId] : Object.keys(CLEAR_LABEL);
+  clearArmId = null;
+  ids.forEach(id => {
+    const b = document.getElementById(id); if(!b) return;
+    b.classList.remove('armed');
+    b.innerHTML = CLEAR_IDLE_HTML;
+    b.setAttribute('aria-label', CLEAR_LABEL[id] || CLEAR_LABEL.cartClear);
+  });
 }
-function armClear(){
-  const b = $('#cartClear'); if(!b) return;
-  clearTimeout(clearArmT);
+function armClear(id){
+  const b = document.getElementById(id || 'cartClear'); if(!b) return;
+  disarmClear();
+  clearArmId = b.id;
   b.classList.add('armed');
   b.textContent = '정말 비울까요?';
-  b.setAttribute('aria-label', '한 번 더 누르면 장바구니를 모두 비웁니다');
+  b.setAttribute('aria-label', CLEAR_ARM_LABEL[b.id] || CLEAR_ARM_LABEL.cartClear);
   clearArmT = setTimeout(disarmClear, 3000);
 }
 function clearCart(){
   clearTimeout(clearArmT); clearArmT = null;
+  const wasOrder = openState.order;
   qty.clear();
   persistCart();
   updateBadges();
@@ -1531,7 +1562,14 @@ function clearCart(){
   if(curDetail) syncDetailQty();
   disarmClear();
   renderCart(false);
-  toast('장바구니를 모두 비웠어요');
+  if(wasOrder){
+    const ul = $('#oiList'); if(ul){ ul.innerHTML = ''; ul.hidden = true; }
+    const ot = $('#oiToggle'); if(ot){ ot.textContent = '내역 보기 ▾'; ot.setAttribute('aria-expanded', 'false'); }
+    closeLayer('order');
+    toast('주문 상품을 모두 비웠어요');
+  }else{
+    toast('장바구니를 모두 비웠어요');
+  }
 }
 function renderCart(keepScroll){
   const body = $('#cartBody'), foot = $('#cartFoot');
@@ -1618,6 +1656,7 @@ function renderOrderSummary(){
         : '💡 500만 원 이상 주문 시 현장 세팅 무료');
   }
   const items = cartItems();
+  const oc = $('#oiClear'); if(oc) oc.hidden = items.length === 0;
   $('#oiList').innerHTML = items.map(it => {
     const n = qty.get(it.i) || 0, hasP = it.p > 0, nm = esc(it.n), id = esc(it.i);
     return '<li class="oi" data-id="' + id + '">' +
@@ -1904,11 +1943,11 @@ document.addEventListener('click', e => {
     return;
   }
 
-  if(t.closest('#cartClear')){
+  const clrEl = t.closest('#cartClear, #oiClear');
+  if(clrEl){
     if(kindCount() === 0){ return; }
-    const b = $('#cartClear');
-    if(b && b.classList.contains('armed')) clearCart();
-    else armClear();
+    if(clrEl.classList.contains('armed')) clearCart();
+    else armClear(clrEl.id);
     return;
   }
 
