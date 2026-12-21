@@ -37,7 +37,8 @@
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
   [hidden]{display:none !important}
   html,body{margin:0; padding:0}
-  html{scroll-padding-top:calc(var(--hdh) + 4px)}
+  html{scroll-padding-top:calc(var(--hdh) + 4px); scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
   body{
     background:var(--paper); color:var(--ink);
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
@@ -156,6 +157,54 @@
   .val small{display:block; margin-top:1px; font-size:9.5px; color:#9FB3C8; line-height:1.35; word-break:keep-all}
   .val.sim{background:rgba(249,115,22,.15); border-color:rgba(255,138,61,.42)}
   .val.sim small{color:#EBC8A9}
+
+  /* ============================================================
+     ON KITCHEN 3대 사업분야 (Lab · Mall · Care)
+     ============================================================ */
+  .biz{background:var(--surface); border-bottom:1px solid var(--line); padding:10px 10px 12px}
+  .biz-in{max-width:1180px; margin:0 auto}
+  .biz-head{display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 2px 7px}
+  .biz-h{margin:0; display:flex; align-items:center; gap:6px; font-size:13px; font-weight:900; letter-spacing:-.02em; color:var(--ink); white-space:nowrap; min-width:0}
+  .biz-h .biz-kick{display:inline-flex; align-items:center; gap:5px; font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9.5px; font-weight:700; letter-spacing:.12em; color:var(--accent2)}
+  .biz-h .biz-kick::before{content:""; width:13px; height:2px; background:var(--accent); display:inline-block; flex:none}
+  .biz-sub{display:none; font-size:10.5px; font-weight:600; color:var(--muted); letter-spacing:-.01em; white-space:nowrap}
+  .biz-grid{display:grid; grid-template-columns:1fr; gap:7px}
+  .bz{
+    --bz:#F97316; --bz-tint:#FFF2E6; --bz-ink:#C2410C;
+    position:relative; display:grid; grid-template-columns:28px minmax(0,1fr) auto; grid-template-areas:"top body btn";
+    align-items:center; gap:4px 8px; padding:9px 10px 9px 12px; min-width:0;
+    border:1px solid var(--line); border-radius:13px; background:var(--surface); box-shadow:var(--shadow);
+  }
+  .bz.lab{--bz:#2BB89A; --bz-tint:#E3F6F1; --bz-ink:#0F766E}
+  .bz.mall{--bz:#F97316; --bz-tint:#FFF2E6; --bz-ink:#C2410C; background:linear-gradient(135deg,var(--tint),var(--surface) 72%); border-color:var(--tint-line)}
+  .bz.care{--bz:#3B6FE0; --bz-tint:#EAF0FE; --bz-ink:#1D4ED8}
+  @media (prefers-color-scheme: dark){
+    .bz.lab{--bz-tint:#0E2D29; --bz-ink:#5EEAD4}
+    .bz.mall{--bz-tint:#2B1B0D; --bz-ink:#FDBA74}
+    .bz.care{--bz-tint:#152548; --bz-ink:#93B4FF}
+  }
+  .bz::before{content:""; position:absolute; left:0; top:12px; bottom:12px; width:3px; border-radius:0 3px 3px 0; background:var(--bz)}
+  .bz-top{grid-area:top; align-self:start; margin-top:1px; display:flex; align-items:center; justify-content:space-between; gap:6px}
+  .bz-no{width:28px; height:24px; border-radius:8px; background:var(--bz-tint); color:var(--bz-ink); font-size:10.5px; font-weight:800; display:flex; align-items:center; justify-content:center; letter-spacing:.02em}
+  .bz-ico{display:none; width:30px; height:30px; border-radius:9px; background:var(--bz-tint); align-items:center; justify-content:center; font-size:15px; line-height:1}
+  .bz-body{grid-area:body; min-width:0}
+  .bz-name{margin:0; font-size:13.5px; font-weight:900; letter-spacing:-.025em; line-height:1.2; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bz-name b{color:var(--bz-ink); font-weight:900}
+  .bz-tag{margin:1px 0 0; font-size:10px; font-weight:800; letter-spacing:-.01em; line-height:1.3; color:var(--bz-ink); word-break:keep-all}
+  .bz-desc{margin:2px 0 0; font-size:10.5px; line-height:1.4; color:var(--muted); letter-spacing:-.01em; word-break:keep-all}
+  .bz-btn{
+    grid-area:btn; min-height:44px; padding:0 10px; border-radius:11px; border:1px solid var(--line);
+    background:var(--soft); color:var(--ink); font-size:11px; font-weight:800; letter-spacing:-.02em; line-height:1.15;
+    display:inline-flex; align-items:center; justify-content:center; gap:3px; white-space:nowrap; text-decoration:none; cursor:pointer;
+  }
+  .bz-btn:active{transform:scale(.98)}
+  .bz.mall .bz-btn{background:var(--accent); border-color:var(--accent); color:#fff; box-shadow:0 6px 14px -8px rgba(249,115,22,.75)}
+  @media (max-width:359px){
+    .bz{grid-template-columns:24px minmax(0,1fr) auto; gap:4px 6px; padding-left:10px}
+    .bz-no{width:24px; font-size:9.5px}
+    .bz-name{font-size:12px}
+    .bz-btn{padding:0 7px; font-size:10px}
+  }
 
   /* ============================================================
      목록 — 카테고리 탭 · 세부 칩 · 정렬 · 그리드
@@ -536,6 +585,18 @@
      큰 화면 (태블릿 · Z 폴드6 펼침 · PC)
      ============================================================ */
   @media (min-width:560px){
+    .biz{padding:12px 14px 14px}
+    .biz-head{margin-bottom:9px}
+    .biz-sub{display:inline}
+    .biz-grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
+    .bz{grid-template-columns:minmax(0,1fr); grid-template-areas:"top" "body" "btn"; align-items:stretch; gap:0; padding:12px 12px 11px}
+    .bz::before{top:0; bottom:auto; left:14px; right:14px; width:auto; height:3px; border-radius:0 0 3px 3px}
+    .bz-top{align-self:auto; margin:0 0 7px}
+    .bz-ico{display:inline-flex}
+    .bz-name{font-size:15.5px; white-space:normal}
+    .bz-tag{font-size:11px}
+    .bz-desc{font-size:11.5px; line-height:1.5}
+    .bz-btn{margin-top:10px; width:100%; padding:0 12px; font-size:12px}
     .grid{grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:0 14px}
     .tabs{padding:12px 14px 2px}
     .chips{padding:8px 14px 0}
@@ -592,6 +653,14 @@
     .hd-cart{align-self:center; width:52px; height:44px}
     .hero-h{font-size:34px}
     .hero-kick{font-size:11px}
+    .biz{padding:14px 20px 16px}
+    .biz-h{font-size:14.5px}
+    .biz-sub{font-size:11.5px}
+    .bz{padding:14px 14px 13px}
+    .bz-name{font-size:17px}
+    .bz-tag{font-size:11.5px}
+    .bz-desc{font-size:12px}
+    .bz-btn{font-size:12.5px}
   }
 </style>
 </head>
@@ -636,6 +705,45 @@
       <div class="val"><span class="vi" aria-hidden="true">🚚</span><div><b>VAT 포함 · 전 상품 무료배송</b><small>표시 가격이 곧 결제 금액 · 배송비 0원</small></div></div>
       <div class="val"><span class="vi" aria-hidden="true">🛠️</span><div><b>500만 원+ 무료 세팅</b><small>500만 원 이상 주문 시 현장 세팅 무료 지원</small></div></div>
       <div class="val sim"><span class="vi" aria-hidden="true">📋</span><div><b>사업자 오픈 준비중 (시안)</b><small>실제 결제 없음 · 주문서 체험용 페이지</small></div></div>
+    </div>
+  </section>
+
+  <!-- ============================ ON KITCHEN 3대 사업분야 ============================ -->
+  <section class="biz" id="biz" aria-labelledby="bizTitle">
+    <div class="biz-in">
+      <div class="biz-head">
+        <h2 class="biz-h" id="bizTitle"><span class="biz-kick">ON KITCHEN</span>3대 사업분야</h2>
+        <span class="biz-sub">설계 → 직배송 → 관리, 하나에 편하게</span>
+      </div>
+      <div class="biz-grid">
+        <article class="bz lab">
+          <div class="bz-top"><span class="bz-no mono">01</span><span class="bz-ico" aria-hidden="true">📐</span></div>
+          <div class="bz-body">
+            <h3 class="bz-name">On Kitchen <b>Lab</b></h3>
+            <p class="bz-tag">주방 설계 · 동선 · 창업 교육</p>
+            <p class="bz-desc">도면 설계부터 동선·전기용량·운영까지 가르치는 회사</p>
+          </div>
+          <a class="bz-btn" href="https://kitchenplanet365.co.kr" target="_blank" rel="noopener noreferrer">홈페이지 보기 <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="bz mall">
+          <div class="bz-top"><span class="bz-no mono">02</span><span class="bz-ico" aria-hidden="true">🛒</span></div>
+          <div class="bz-body">
+            <h3 class="bz-name">On Kitchen <b>Mall</b></h3>
+            <p class="bz-tag">F2C 직배송 · 최저가 보장 자사몰</p>
+            <p class="bz-desc">중간 유통 없이 공장·물류센터에서 바로, <b id="bizMallTotal">6,735</b>종 직배송</p>
+          </div>
+          <a class="bz-btn" href="#list">지금 보고 있는 몰 <span aria-hidden="true">↓</span></a>
+        </article>
+        <article class="bz care">
+          <div class="bz-top"><span class="bz-no mono">03</span><span class="bz-ico" aria-hidden="true">🛡️</span></div>
+          <div class="bz-body">
+            <h3 class="bz-name">On Kitchen <b>Care</b></h3>
+            <p class="bz-tag">위생 · 설비 A/S · 스마트 관제</p>
+            <p class="bz-desc">오픈 후 설비·위생·전력·소화 관제를 도면 위에서 관리</p>
+          </div>
+          <a class="bz-btn" href="https://astounding-treacle-8c1913.netlify.app/" target="_blank" rel="noopener noreferrer">한결 관제 보기 <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -1730,6 +1838,7 @@ if('ResizeObserver' in window){ try{ new ResizeObserver(setHdh).observe(hd); }ca
    ============================================================ */
 setHdh();
 $('#heroTotal').textContent = fmt(TOTAL);
+const bizTotal = $('#bizMallTotal'); if(bizTotal) bizTotal.textContent = fmt(TOTAL);
 renderTabs();
 applyFilter(false);
 initSentinel();
