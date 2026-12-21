@@ -25,6 +25,7 @@
     --paper:#EEF1F6; --surface:#FFFFFF; --ink:#0F1F38; --muted:#63738B;
     --line:#DCE3ED; --soft:#F6F8FB;
     --accent:#F97316; --accent2:#EA580C; --tint:#FFF2E6; --tint-line:#FBD5B4;
+    --amt:#EA580C; --amt2:#C2410C;
     --teal:#2BB89A; --ok:#15803D; --err:#DC2626;
     --shadow:0 1px 2px rgba(15,31,56,.05), 0 10px 22px -16px rgba(15,31,56,.45);
     --shadow2:0 2px 4px rgba(15,31,56,.06), 0 18px 32px -20px rgba(15,31,56,.55);
@@ -32,6 +33,7 @@
   }
   @media (prefers-color-scheme: dark){
     :root{ --paper:#091220; --surface:#111D30; --ink:#E9EFF9; --muted:#8DA0B9; --line:#22324C; --soft:#16233A; --tint:#2B1B0D; --tint-line:#5A3416;
+      --amt:#FFB066; --amt2:#FDBA74;
       --shadow:0 1px 2px rgba(0,0,0,.45), 0 10px 22px -14px #000; --shadow2:0 2px 4px rgba(0,0,0,.5), 0 18px 32px -18px #000; }
   }
   *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
@@ -279,12 +281,13 @@
     box-shadow:0 -10px 26px -16px rgba(15,31,56,.45);
   }
   .bbar-info{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
-  .bbar-l1{font-size:10.5px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .bbar-l1 b{color:var(--ink); font-weight:800}
-  .bbar-l2{font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .bbar-l2 b{font-size:15px; font-weight:900; color:var(--ink); letter-spacing:-.02em}
-  .bbar-l2 .bbvat{font-size:9.5px; font-weight:700; color:var(--accent2)}
-  .bbar-l2 .bbinq{color:var(--accent2); font-weight:800}
+  .bbar-l1{font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .bbar-l1 b{color:var(--ink); font-weight:900}
+  .bbar-l2{font-size:11px; font-weight:700; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; line-height:1.2}
+  .bbar-l2 b{font-size:19px; font-weight:900; color:var(--amt); letter-spacing:-.03em; line-height:1.1}
+  .bbar-l2 .bbwon{font-size:13px; font-weight:900; color:var(--amt); margin-left:1px}
+  .bbar-l2 .bbvat{font-size:9.5px; font-weight:800; color:var(--amt2); background:var(--tint); border:1px solid var(--tint-line); border-radius:999px; padding:1px 5px; margin-left:3px; vertical-align:2px; letter-spacing:-.01em}
+  .bbar-l2 .bbinq{color:var(--amt); font-weight:900; font-size:10.5px; margin-right:1px}
   .bbar-btns{display:flex; gap:6px; flex:none}
   .bb-cart{
     height:48px; padding:0 11px; border-radius:12px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink);
@@ -300,7 +303,7 @@
   }
   .bb-buy:active{transform:scale(.98)}
   .bb-buy:disabled{opacity:.42; box-shadow:none; cursor:default}
-  @media (max-width:359px){ .bb-cart span{display:none} }
+  @media (max-width:419px){ .bb-cart span{display:none} }
 
   /* ============================================================
      레이어 (상세 · 장바구니 · 주문서 · 확인서)
@@ -408,10 +411,11 @@
   .srow .free{color:var(--ok)}
   .srow.inqline{font-size:11.5px}
   .srow.inqline b{color:var(--accent2); font-weight:700}
-  .srow.tot{padding-top:6px; margin-top:2px; border-top:1px dashed var(--line)}
-  .srow.tot > span:first-child{color:var(--ink); font-weight:800; font-size:13.5px}
-  .srow.tot small{font-weight:600; color:var(--muted); font-size:10.5px; margin-left:3px}
-  .srow.tot b{font-size:21px; font-weight:900; letter-spacing:-.02em; color:var(--ink)}
+  .srow.tot{padding-top:8px; margin-top:4px; border-top:1.5px solid var(--tint-line)}
+  .srow.tot > span:first-child{color:var(--ink); font-weight:900; font-size:14.5px; letter-spacing:-.01em}
+  .srow.tot small{font-weight:800; color:var(--amt2); font-size:11.5px; margin-left:4px}
+  .srow.tot b{font-size:25px; font-weight:900; letter-spacing:-.03em; color:var(--amt); line-height:1.15; white-space:nowrap; margin-left:auto}
+  .cart-foot .srow.tot{flex-wrap:wrap; row-gap:2px; align-items:center; border:1.5px solid var(--tint-line); border-radius:13px; padding:9px 12px 10px; background:linear-gradient(135deg, var(--tint), var(--surface) 78%)}
   .cf-free{font-size:11.5px; color:var(--muted); background:var(--soft); border:1px solid var(--line); border-radius:9px; padding:6px 9px; line-height:1.4}
   .cf-free.on{color:var(--ok); background:rgba(22,163,74,.08); border-color:rgba(22,163,74,.35)}
   @media (prefers-color-scheme: dark){ .cf-free.on{color:#4ADE80} }
@@ -422,16 +426,38 @@
   .oh-brand{flex:none; font-family:"JetBrains Mono",ui-monospace,monospace; font-size:10px; font-weight:800; letter-spacing:.08em; color:#fff; background:var(--navy); border-radius:6px; padding:4px 7px}
   @media (prefers-color-scheme: dark){ .oh-brand{background:#23406B} }
   .order-body{flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; padding:10px 10px 18px; display:flex; flex-direction:column; gap:10px}
-  .order-foot{flex:none; display:flex; align-items:center; gap:8px; padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background:var(--surface); border-top:1px solid var(--line); box-shadow:0 -10px 24px -18px rgba(15,31,56,.5)}
-  .of-sum{flex:1; min-width:0; display:flex; flex-direction:column; gap:1px}
-  .of-sum small{font-size:10.5px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .of-sum b{font-size:18px; font-weight:900; letter-spacing:-.02em; color:var(--ink); white-space:nowrap}
+  .order-foot{
+    flex:none; display:flex; flex-direction:column; align-items:stretch; gap:8px;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
+    background:linear-gradient(135deg, var(--tint) 0%, var(--surface) 66%);
+    border-top:2px solid var(--accent);
+    box-shadow:0 -12px 26px -16px rgba(234,88,12,.5);
+  }
+  .of-sum{flex:1; min-width:0; display:flex; flex-direction:column; gap:2px}
+  .of-label{display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-width:0; line-height:1.25}
+  .of-tag{flex:none; display:inline-flex; align-items:center; gap:5px; font-size:12.5px; font-weight:900; letter-spacing:-.01em; color:var(--amt2); white-space:nowrap}
+  .of-tag::before{content:""; flex:none; width:7px; height:7px; border-radius:50%; background:var(--accent)}
+  .of-sum small{font-size:13px; font-weight:800; color:var(--ink); opacity:.86; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+  .of-sum b#ofTotal{display:block; font-size:22px; font-weight:900; letter-spacing:-.03em; line-height:1.12; color:var(--amt); white-space:nowrap; font-variant-numeric:tabular-nums}
   .of-go{
-    flex:none; height:52px; padding:0 14px; border-radius:14px; border:0;
-    background:linear-gradient(135deg,#FF7A1A,#EA580C); color:#fff; font-size:14px; font-weight:900; letter-spacing:-.01em;
+    flex:none; width:100%; height:52px; padding:0 14px; border-radius:14px; border:0;
+    background:linear-gradient(135deg,#FF7A1A,#EA580C); color:#fff; font-size:15px; font-weight:900; letter-spacing:-.01em;
     cursor:pointer; box-shadow:0 10px 22px -12px rgba(234,88,12,.95); white-space:nowrap;
   }
   .of-go:active{transform:scale(.99)}
+  @media (min-width:560px){
+    .order-foot{flex-direction:row; align-items:center; gap:12px; padding:12px 14px calc(12px + env(safe-area-inset-bottom, 0px))}
+    .of-sum small{font-size:13.5px}
+    .of-sum b#ofTotal{font-size:24px}
+    .of-go{width:auto; padding:0 18px}
+  }
+  @media (min-width:760px){
+    .order-foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom, 0px))}
+    .of-sum small{font-size:14px}
+    .of-sum b#ofTotal{font-size:26px}
+    .of-go{height:54px; padding:0 22px; font-size:15px}
+  }
+  @media (prefers-color-scheme: dark){ .order-foot{box-shadow:0 -12px 26px -16px rgba(0,0,0,.7)} }
   .o-sec{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:14px 12px; display:flex; flex-direction:column; gap:11px}
   .o-h{display:flex; align-items:center; gap:8px; margin:0; font-size:14px; font-weight:900; letter-spacing:-.01em; color:var(--ink)}
   .o-h small{font-size:10.5px; font-weight:600; color:var(--muted)}
@@ -911,7 +937,7 @@
     </div>
     <div class="order-foot">
       <div class="of-sum">
-        <small id="ofCntTxt">총 0종 · VAT 포함 · 무료배송</small>
+        <div class="of-label"><span class="of-tag">최종 결제 금액</span><small id="ofCntTxt">총 0종 · VAT 포함 · 무료배송</small></div>
         <b class="mono" id="ofTotal">0원</b>
       </div>
       <button type="button" class="of-go" id="orderSubmit" aria-label="주문서 미리보기 / 접수 완료">주문서 미리보기 · 접수 완료</button>
@@ -1276,7 +1302,9 @@ function updateBadges(){
     $('#bbInfo2').textContent = 'F2C 공장·물류센터 직배송';
   }else{
     $('#bbInfo1').innerHTML = '담은 상품 <b>' + k + '</b>종 · <b>' + u + '</b>개';
-    $('#bbInfo2').innerHTML = (inq && t > 0 ? '<span class="bbinq">견적 ' + inq + '종</span> ' : '') + (t > 0 ? '<b class="mono">' + fmt(t) + '</b>원 <span class="bbvat">VAT 포함</span>' : (inq ? '<span class="bbinq">별도 견적 ' + inq + '종</span>' : ''));
+    $('#bbInfo2').innerHTML = (t > 0
+      ? (inq ? '<span class="bbinq">견적 ' + inq + '종</span> ' : '') + '<b class="mono">' + fmt(t) + '</b><span class="bbwon">원</span>' + (inq ? '' : ' <span class="bbvat">VAT 포함</span>')
+      : (inq ? '<span class="bbinq">별도 견적 ' + inq + '종</span>' : ''));
   }
 }
 
@@ -1387,7 +1415,7 @@ function sumRowsHTML(o){
     '<div class="srow sub"><span>부가세</span><span>' + fmt(o.vat) + '원</span></div>' +
     '<div class="srow"><span>배송비</span><b class="free">무료</b></div>' +
     (o.inq ? '<div class="srow inqline"><span>별도 견적 품목</span><b>' + o.inq + '종 (담당자 확인 후 안내)</b></div>' : '') +
-    '<div class="srow tot"><span>총 결제금액 <small>VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>';
+    '<div class="srow tot"><span>최종 결제 금액 <small>VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>';
 }
 function renderCart(keepScroll){
   const body = $('#cartBody'), foot = $('#cartFoot');
