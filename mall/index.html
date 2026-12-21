@@ -236,9 +236,14 @@
   /* ---------- 상품 카드 ---------- */
   .card{display:flex; flex-direction:column; min-width:0; background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden; box-shadow:var(--shadow)}
   .thumb{display:flex; flex-direction:column; width:100%; padding:0; border:0; background:#fff; overflow:hidden; cursor:pointer; text-align:left}
-  .tbar{flex:none; display:flex; align-items:center; height:28px; padding:0 8px; background:#fff; border-bottom:1px solid #EDF1F6}
+  .tbar{flex:none; display:flex; justify-content:space-between; align-items:center; gap:6px; height:28px; padding:0 8px; background:#fff; border-bottom:1px solid #EDF1F6}
   .tbar.blank{border-bottom:0}
-  .tbar .tlogo{display:block; width:56%; max-width:120px; pointer-events:none}
+  .tbar .tlogo{display:block; flex:none; width:56%; max-width:120px; pointer-events:none}
+  .tbar.has-brand .tlogo{width:44%; max-width:96px}
+  .tbar .mlogo{flex:none; display:block; min-width:0; pointer-events:none}
+  .tbar .mlogo svg{display:block; width:100%; height:auto}
+  .tbar .m-star, .tbar .m-ps{width:46%; max-width:92px}
+  .tbar .m-rn{width:34%; max-width:62px}
   .timg{position:relative; display:block; width:100%; aspect-ratio:1/1; background:#fff; overflow:hidden}
   .timg .sp, .timg .shotimg, .timg .ph{position:absolute; inset:0; width:100%; height:100%}
   .timg .shotimg{object-fit:contain; background:#fff}
@@ -355,8 +360,13 @@
   .dt-close{position:absolute; right:10px; top:10px; z-index:6; width:44px; height:44px; border-radius:50%; border:0; background:rgba(255,255,255,.94); color:#0F1F38; font-size:16px; box-shadow:0 4px 14px rgba(15,31,56,.25); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0}
   .dt-scroll{flex:1; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch}
   .dt-hero{background:#fff}
-  .dt-bar{display:flex; align-items:center; height:38px; padding:0 60px 0 14px; background:#fff; border-bottom:1px solid #EDF1F6}
-  .dt-bar .tlogo{display:block; width:40%; max-width:170px; pointer-events:none}
+  .dt-bar{display:flex; justify-content:space-between; align-items:center; gap:10px; height:38px; padding:0 60px 0 14px; background:#fff; border-bottom:1px solid #EDF1F6}
+  .dt-bar .tlogo{display:block; flex:none; width:40%; max-width:170px; pointer-events:none}
+  .dt-bar.has-brand .tlogo{width:32%; max-width:150px}
+  .dt-bar .mlogo{flex:none; display:block; min-width:0; pointer-events:none}
+  .dt-bar .mlogo svg{display:block; width:100%; height:auto}
+  .dt-bar .m-star, .dt-bar .m-ps{width:42%; max-width:120px}
+  .dt-bar .m-rn{width:30%; max-width:86px}
   .dt-img{position:relative; width:100%; aspect-ratio:1/1; background:#fff; overflow:hidden}
   .dt-img > .sp, .dt-img > .shotimg, .dt-img > .ph{position:absolute; inset:0; width:100%; height:100%}
   .dt-img > .sp{background-repeat:no-repeat; background-color:#fff}
@@ -733,6 +743,13 @@
 </head>
 <body>
 
+<!-- 제조사 브랜드 로고 심볼 (스타리온 · 린나이 · 파세코) -->
+<svg class="brand-syms" xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+<symbol id="lg-star" viewBox="0 0 1531 208"><path fill="#004C97" fill-rule="evenodd" d="M1050.0,22.0 1045.0,32.0 1043.0,42.0 1043.0,161.0 1046.0,174.0 1052.0,184.0 1057.0,189.0 1072.0,197.0 1095.0,202.0 1208.0,202.0 1233.0,196.0 1240.0,193.0 1250.0,185.0 1256.0,176.0 1259.0,167.0 1259.0,37.0 1254.0,24.0 1245.0,14.0 1241.0,11.0 1229.0,6.0 1211.0,2.0 1092.0,2.0 1077.0,5.0 1066.0,9.0 1059.0,13.0Z M1097.0,36.0 1106.0,32.0 1116.0,30.0 1186.0,30.0 1200.0,33.0 1206.0,36.0 1212.0,42.0 1215.0,48.0 1215.0,155.0 1213.0,160.0 1207.0,167.0 1191.0,173.0 1112.0,173.0 1096.0,167.0 1091.0,162.0 1088.0,156.0 1088.0,48.0 1090.0,43.0Z M691.0,2.0 691.0,203.0 735.0,203.0 735.0,32.0 737.0,30.0 837.0,30.0 838.0,31.0 848.0,32.0 857.0,36.0 864.0,44.0 866.0,50.0 866.0,78.0 863.0,85.0 856.0,92.0 842.0,96.0 753.0,96.0 753.0,131.0 855.0,203.0 910.0,203.0 795.0,122.0 796.0,120.0 797.0,121.0 856.0,121.0 857.0,120.0 864.0,120.0 886.0,114.0 895.0,109.0 902.0,102.0 908.0,92.0 910.0,84.0 910.0,38.0 907.0,28.0 902.0,20.0 896.0,14.0 885.0,8.0 873.0,4.0 863.0,3.0 862.0,2.0Z M403.0,201.0 403.0,203.0 450.0,203.0 474.0,158.0 478.0,153.0 598.0,153.0 626.0,203.0 673.0,203.0 572.0,19.0 566.0,12.0 559.0,7.0 546.0,2.0 529.0,2.0 522.0,4.0 513.0,9.0 504.0,18.0Z M537.0,44.0 539.0,45.0 563.0,90.0 583.0,125.0 582.0,126.0 494.0,126.0 493.0,125.0Z M1314.0,11.0 1308.0,22.0 1308.0,203.0 1350.0,203.0 1350.0,43.0 1351.0,42.0 1444.0,168.0 1451.0,179.0 1468.0,200.0 1473.0,203.0 1484.0,206.0 1501.0,206.0 1512.0,203.0 1518.0,200.0 1524.0,195.0 1529.0,186.0 1529.0,3.0 1487.0,3.0 1487.0,164.0 1486.0,165.0 1376.0,14.0 1370.0,8.0 1357.0,2.0 1337.0,1.0 1325.0,4.0Z M952.0,1.0 952.0,203.0 996.0,203.0 996.0,1.0Z M227.0,1.0 227.0,29.0 302.0,29.0 303.0,30.0 303.0,202.0 304.0,203.0 348.0,203.0 348.0,30.0 349.0,29.0 424.0,29.0 424.0,1.0Z M14.0,14.0 4.0,26.0 0.0,38.0 0.0,79.0 3.0,89.0 8.0,97.0 15.0,104.0 24.0,109.0 45.0,115.0 51.0,115.0 52.0,116.0 128.0,116.0 145.0,120.0 152.0,126.0 154.0,130.0 154.0,160.0 152.0,164.0 147.0,169.0 139.0,172.0 129.0,173.0 128.0,174.0 1.0,174.0 1.0,203.0 146.0,203.0 173.0,197.0 184.0,191.0 192.0,183.0 196.0,176.0 199.0,166.0 199.0,124.0 194.0,110.0 183.0,98.0 170.0,92.0 146.0,87.0 69.0,87.0 57.0,84.0 53.0,82.0 46.0,74.0 45.0,70.0 45.0,48.0 48.0,40.0 52.0,36.0 61.0,32.0 71.0,31.0 72.0,30.0 199.0,30.0 199.0,2.0 198.0,1.0 56.0,1.0 55.0,2.0 47.0,2.0 33.0,5.0Z"/></symbol>
+<symbol id="lg-rn" viewBox="0 0 283.46 71.49"><g fill="#E60012"><path d="M320.33,304.45c3.18-1.1,12-4.05,12-18.89s-9.79-20.3-27.06-20.3H280.8a1.56,1.56,0,0,0-1.59,1.54v63.52a1.56,1.56,0,0,0,1.59,1.54h12.05a1.56,1.56,0,0,0,1.59-1.54V305.86h9.42L320.58,330a4.26,4.26,0,0,0,3.57,1.9H337A1.23,1.23,0,0,0,338,330Zm-16.8-9.16h-9.09V275.83h9.09c7.39,0,13.53,1.27,13.53,9.73S310.92,295.29,303.53,295.29Z" transform="translate(-279.21 -261.89)" ></path> <circle cx="71.41" cy="7.88" r="7.88" ></circle> <rect x="63.81" y="19.26" width="15.19" height="50.71" rx="1.59" ry="1.59" ></rect> <path d="M398.1,279.91c-11.29,0-14.58,4.7-16.53,6.64v-3.79a1.59,1.59,0,0,0-1.58-1.6H368.21a1.59,1.59,0,0,0-1.57,1.6v47.49a1.59,1.59,0,0,0,1.57,1.61h12a1.59,1.59,0,0,0,1.57-1.61V303.39c0-6.89,4.18-12,11.15-12,7.46,0,11.12,5.26,11.12,12v26.86a1.6,1.6,0,0,0,1.58,1.61h12a1.6,1.6,0,0,0,1.58-1.61V299.67C419.28,284.84,408.94,279.91,398.1,279.91Z" transform="translate(-279.21 -261.89)" ></path> <path d="M459,279.91c-11.29,0-14.58,4.7-16.53,6.64v-3.79a1.59,1.59,0,0,0-1.58-1.6H429.11a1.59,1.59,0,0,0-1.57,1.6v47.49a1.59,1.59,0,0,0,1.57,1.61h12a1.59,1.59,0,0,0,1.57-1.61V303.39c0-6.89,4.18-12,11.15-12,7.46,0,11.12,5.26,11.12,12v26.86a1.6,1.6,0,0,0,1.58,1.61h12a1.6,1.6,0,0,0,1.58-1.61V299.67C480.18,284.84,469.84,279.91,459,279.91Z" transform="translate(-279.21 -261.89)" ></path> <path d="M503.6,281.32c-10.86,3-14.58,10.54-15.44,13.07a1.14,1.14,0,0,0,1.18,1.58l13.54-.08a1.69,1.69,0,0,0,1.33-.54c2.85-3.64,7.12-4.38,11.06-4.16,9.78.56,9,8.48,9,9.13-32.8-3-41,11.64-36.85,22.41,4.77,12.36,28.79,13.81,36.61,5.18,1,2.72,1.17,3.95,3.33,3.95h10.18a1.62,1.62,0,0,0,1.62-1.61V300.3C539.15,278.66,514.86,278.22,503.6,281.32Zm20.57,30.5c0,7.33-4.72,11.68-12.75,11.9-6,.16-11-2.37-11.12-6.3-.31-8.89,18.19-8.52,22.34-8.25,1.45.09,1.53.09,1.53.83Z" transform="translate(-279.21 -261.89)" ></path> <circle cx="554.8" cy="269.77" r="7.88" transform="translate(-39.03 538.54) rotate(-85.27)" ></circle> <rect x="267.99" y="19.26" width="15.19" height="50.71" rx="1.59" ry="1.59" ></rect></g></symbol>
+<symbol id="lg-ps" viewBox="0 0 330 50"><path fill="#003B73" fill-rule="evenodd" d="M175.5,3.5 175.0,46.5 206.2,46.8 206.5,37.0 186.0,36.2 186.8,29.2 201.8,28.5 201.5,21.0 186.5,20.8 186.0,14.2 205.5,13.5 206.0,4.0Z M72.0,4.0 55.8,46.2 66.2,46.8 69.8,39.8 84.2,39.8 87.8,46.8 98.0,46.5 82.5,5.0 81.0,3.5Z M77.2,18.5 81.0,30.0 73.2,30.5 72.8,29.0Z M27.5,4.0 3.5,4.2 3.8,46.5 14.5,46.5 14.8,32.2 27.2,31.2 31.8,28.8 34.8,25.2 36.8,20.0 35.8,12.0 31.2,6.0Z M14.8,13.2 23.2,13.5 25.2,16.8 24.5,20.5 21.2,22.5 15.2,22.5Z M297.0,4.0 290.5,7.8 285.0,14.2 282.2,24.0 283.0,31.2 287.0,39.0 293.5,44.8 303.0,47.5 312.2,46.2 320.0,41.5 324.8,35.2 327.0,26.5 325.5,16.8 320.8,9.5 314.5,5.0 308.2,3.0Z M302.2,13.8 307.0,13.8 311.0,15.8 314.0,19.0 315.8,24.2 313.5,32.0 310.5,35.0 305.8,36.8 298.5,34.8 293.8,27.5 295.0,19.5 298.2,15.8Z M244.8,4.0 237.8,8.0 231.2,17.0 230.0,21.8 231.0,32.8 234.5,39.0 240.8,44.5 250.2,47.5 258.5,46.8 265.5,42.8 259.8,34.0 254.0,36.5 249.8,36.5 246.2,35.0 241.8,29.5 241.0,23.2 243.0,18.2 248.5,14.0 254.5,13.8 260.2,15.8 265.5,7.5 262.2,5.0 256.0,3.0Z M129.0,3.0 121.0,7.8 119.0,11.8 119.0,17.5 123.2,24.0 138.0,31.2 139.0,34.8 136.8,37.0 132.5,37.2 123.2,32.0 117.0,38.8 121.8,43.5 128.5,46.8 139.8,46.8 145.8,43.8 149.8,39.0 150.5,29.5 145.5,23.2 131.8,17.8 130.0,15.0 131.5,12.8 136.0,12.2 143.0,16.2 149.0,9.2 144.8,5.2 139.5,3.0Z"/></symbol>
+</svg>
+
 <!-- ============================ 헤더 ============================ -->
 <header class="hd" id="hd">
   <div class="hd-in">
@@ -1042,6 +1059,22 @@ function priceLabel(it){ return it.p > 0 ? fmt(it.p) + '원' : (BR[it._b].nolabe
 function noteOf(it){ const b = BR[it._b]; return it.o || (it.p > 0 ? b.note : b.note0); }
 const LOGO_IN_IMG = {cook:1, equip:1, gn:1, spec:1};
 function needsLogo(it){ return it.m >= 0 && !LOGO_IN_IMG[it._b]; }
+/* 제조사 브랜드 로고 배지 — 스타리온(star) · 린나이(rn) · 파세코(ps) */
+const BRAND_LOGO = {star:1, rn:1, ps:1};
+const BRAND_VB = {star:'0 0 1531 208', rn:'0 0 283.46 71.49', ps:'0 0 330 50'};
+function brandLogoHTML(it){
+  const k = it._b;
+  if(!BRAND_LOGO[k]) return '';
+  return '<span class="mlogo m-' + k + '"><svg viewBox="' + BRAND_VB[k] + '" aria-hidden="true" focusable="false"><use href="#lg-' + k + '"/></svg></span>';
+}
+function tbarHTML(it){
+  if(BRAND_LOGO[it._b]) return '<span class="tbar has-brand" aria-hidden="true"><span class="tlogo"><i></i></span>' + brandLogoHTML(it) + '</span>';
+  return needsLogo(it) ? '<span class="tbar" aria-hidden="true"><span class="tlogo"><i></i></span></span>' : '<span class="tbar blank" aria-hidden="true"></span>';
+}
+function dtBarHTML(it){
+  if(BRAND_LOGO[it._b]) return '<div class="dt-bar has-brand" aria-hidden="true"><span class="tlogo"><i></i></span>' + brandLogoHTML(it) + '</div>';
+  return needsLogo(it) ? '<div class="dt-bar" aria-hidden="true"><span class="tlogo"><i></i></span></div>' : '';
+}
 
 /* ---------- search index (lazy) ---------- */
 let hayDone = false;
@@ -1173,7 +1206,7 @@ function cardHTML(it){
   const id = esc(it.i), nm = esc(it.n), md = esc(modelName(it));
   return '<article class="card' + (hasP ? '' : ' inq') + (it._b === 'spec' ? ' spec' : '') + '" data-id="' + id + '">' +
     '<button type="button" class="thumb" data-open="' + id + '" aria-label="' + md + ' ' + nm + ' 상세 보기">' +
-      (needsLogo(it) ? '<span class="tbar" aria-hidden="true"><span class="tlogo"><i></i></span></span>' : '<span class="tbar blank" aria-hidden="true"></span>') +
+      tbarHTML(it) +
       '<span class="timg">' + imgHTML(it) +
         (hasP ? '' : '<span class="taginq">' + esc(priceLabel(it)) + '</span>') +
       '</span>' +
@@ -1371,7 +1404,7 @@ function renderDetail(){
   if(g && g.g) rows.push(['분류', g.l || g.g]);
   $('#dtScroll').innerHTML =
     '<div class="dt-hero">' +
-      (needsLogo(it) ? '<div class="dt-bar" aria-hidden="true"><span class="tlogo"><i></i></span></div>' : '') +
+      dtBarHTML(it) +
       '<div class="dt-img">' + imgHTMLDirect(it) +
         (hasP ? '' : '<span class="taginq">' + esc(priceLabel(it)) + '</span>') +
       '</div>' +
