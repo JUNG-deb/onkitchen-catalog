@@ -441,6 +441,8 @@
   .cempty .btn2{flex:none; margin-top:10px; padding:0 22px}
   .cf-go{height:52px; border-radius:14px; border:0; background:linear-gradient(135deg,#FF7A1A,#EA580C); color:#fff; font-size:15.5px; font-weight:900; cursor:pointer; box-shadow:0 10px 22px -12px rgba(234,88,12,.95)}
   .cf-go:active{transform:scale(.99)}
+  .cf-shop{height:48px; border-radius:14px; border:1.5px solid var(--line); background:var(--surface); color:var(--ink); font-size:14.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:5px}
+  .cf-shop:active{background:var(--soft)}
 
   /* 금액 줄 (장바구니·확인서 공용) */
   .srow{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px}
@@ -939,7 +941,7 @@
     <div class="order-body" id="orderBody">
       <div class="o-sec">
         <div class="o-items-head">
-          <div class="o-items-tit"><b>주문 상품 <span id="oiCnt">0</span>종</b><small>총 <span id="oiQty">0</span>개</small></div>
+          <div class="o-items-tit"><b><span id="oiTitleTxt">주문 상품</span> <span id="oiCnt">0</span>종</b><small>총 <span id="oiQty">0</span>개</small></div>
           <div class="o-items-btns">
             <button type="button" class="olink" id="oiToggle" aria-expanded="false">내역 보기 ▾</button>
             <button type="button" class="oi-clear" id="oiClear" aria-label="주문 상품 전체 비우기"><span aria-hidden="true">🗑️</span> 전체 비우기</button>
@@ -1018,7 +1020,7 @@
     </div>
     <div class="order-foot">
       <div class="of-sum">
-        <div class="of-label"><span class="of-tag">최종 결제 금액</span><small id="ofCntTxt">총 0종 · VAT 포함 · 1개만 사도 무료배송</small></div>
+        <div class="of-label"><span class="of-tag" id="ofTag">최종 결제 금액</span><small id="ofCntTxt">총 0종 · VAT 포함 · 1개만 사도 무료배송</small></div>
         <b class="mono" id="ofTotal">0원</b>
       </div>
       <button type="button" class="of-go" id="orderSubmit" aria-label="주문서 미리보기 / 접수 완료">주문서 미리보기 · 접수 완료</button>
@@ -1171,6 +1173,7 @@ function unitCount(){ let s = 0; qty.forEach(n => { s += n; }); return s; }
 function kindCount(){ return qty.size; }
 function cartItems(){ const out = []; qty.forEach((n, id) => { if(byId[id]) out.push(byId[id]); }); return out; }
 function inquiryCount(){ let c = 0; qty.forEach((n, id) => { const it = byId[id]; if(it && !(it.p > 0)) c++; }); return c; }
+function quoteOnlyCart(){ const k = kindCount(); return k > 0 && inquiryCount() === k; }
 function grandTotal(){ let s = 0; qty.forEach((n, id) => { const it = byId[id]; if(it && it.p > 0) s += it.p * n; }); return s; }
 const FREE_SETUP = 5000000;
 function splitVAT(total){ const supply = Math.round(total / 1.1); return { supply, vat: total - supply }; }
@@ -1391,13 +1394,17 @@ function refreshGridControls(){
 
 function updateBadges(){
   const u = unitCount(), k = kindCount(), t = grandTotal(), inq = inquiryCount();
+  const quoteOnly = k > 0 && inq === k;
   const hn = $('#hdCartN');
   hn.textContent = u > 99 ? '99+' : String(u);
   hn.classList.toggle('zero', u === 0);
   const bn = $('#bbCartN');
   bn.textContent = u > 99 ? '99+' : String(u);
   bn.classList.toggle('zero', u === 0);
-  $('#bbBuy').disabled = k === 0;
+  const bbBuy = $('#bbBuy');
+  bbBuy.disabled = k === 0;
+  bbBuy.textContent = quoteOnly ? '견적 요청' : '바로 주문';
+  bbBuy.setAttribute('aria-label', quoteOnly ? '견적 요청서 작성하기' : '바로 주문하기');
   if(k === 0){
     $('#bbInfo1').textContent = '장바구니가 비어 있어요';
     $('#bbInfo2').textContent = 'F2C 공장·물류센터 직배송';
@@ -1520,12 +1527,17 @@ function cartItemHTML(it){
   '</div>';
 }
 function sumRowsHTML(o){
-  return '<div class="srow"><span>상품 합계 <small style="color:var(--muted);font-weight:600">VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>' +
-    '<div class="srow sub"><span>공급가액</span><span>' + fmt(o.supply) + '원</span></div>' +
-    '<div class="srow sub"><span>부가세</span><span>' + fmt(o.vat) + '원</span></div>' +
+  const quoteOnly = !!o.quoteOnly;
+  return (quoteOnly
+      ? '<div class="srow inqline"><span>견적 요청 품목</span><b>' + o.inq + '종 (담당자 확인 후 안내)</b></div>'
+      : '<div class="srow"><span>상품 합계 <small style="color:var(--muted);font-weight:600">VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>' +
+        '<div class="srow sub"><span>공급가액</span><span>' + fmt(o.supply) + '원</span></div>' +
+        '<div class="srow sub"><span>부가세</span><span>' + fmt(o.vat) + '원</span></div>') +
     '<div class="srow"><span>배송비 <small class="shipnote">전 상품 무료배송 · 1개만 사도 무료배송</small></span><b class="free">무료</b></div>' +
-    (o.inq ? '<div class="srow inqline"><span>별도 견적 품목</span><b>' + o.inq + '종 (담당자 확인 후 안내)</b></div>' : '') +
-    '<div class="srow tot"><span>최종 결제 금액 <small>VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>';
+    (!quoteOnly && o.inq ? '<div class="srow inqline"><span>별도 견적 품목</span><b>' + o.inq + '종 (담당자 확인 후 안내)</b></div>' : '') +
+    (quoteOnly
+      ? '<div class="srow tot"><span>예상 견적 금액</span><b>별도 견적</b></div>'
+      : '<div class="srow tot"><span>최종 결제 금액 <small>VAT 포함</small></span><b class="mono">' + fmt(o.total) + '원</b></div>');
 }
 /* 전체 비우기 — 인라인 2탭 확인 (장바구니 #cartClear · 주문서 #oiClear 공용, window.confirm 사용하지 않음) */
 let clearArmT = null, clearArmId = null;
@@ -1582,7 +1594,7 @@ function renderCart(keepScroll){
     else clr.hidden = false;
   }
   if(!items.length){
-    body.innerHTML = '<div class="cempty"><div class="cempty-i" aria-hidden="true">🛒</div><b>장바구니가 비어 있어요</b><p>온키친몰의 6,868종 주방 설비·규격표를 담아 보세요.<br>전 상품 무료배송 (1개만 사도 무료배송) · VAT 포함</p><button type="button" class="btn2" data-close="cart">상품 보러 가기</button></div>';
+    body.innerHTML = '<div class="cempty"><div class="cempty-i" aria-hidden="true">🛒</div><b>장바구니가 비어 있어요</b><p>온키친몰의 6,868종 주방 설비·규격표를 담아 보세요.<br>전 상품 무료배송 (1개만 사도 무료배송) · VAT 포함</p><button type="button" class="btn2" data-close="cart">계속 쇼핑하기</button></div>';
     foot.innerHTML = ''; foot.hidden = true;
     return;
   }
@@ -1590,13 +1602,17 @@ function renderCart(keepScroll){
   body.innerHTML = items.map(cartItemHTML).join('');
   if(keepScroll) body.scrollTop = st;
   const k = kindCount(), t = grandTotal(), inq = inquiryCount();
+  const quoteOnly = k > 0 && inq === k;
   const v = splitVAT(t);
   const fs = t >= FREE_SETUP
     ? '<div class="cf-free on">🎉 500만 원 이상 주문 — <b>현장 무료 세팅</b> 대상</div>'
-    : (t > 0 ? '<div class="cf-free">💡 500만 원 이상 주문 시 현장 세팅 무료 <span>(' + fmt(FREE_SETUP - t) + '원 남음)</span></div>' : '');
+    : (quoteOnly
+      ? '<div class="cf-free">💡 견적 요청 후 담당자가 확인하여 견적을 안내드립니다</div>'
+      : (t > 0 ? '<div class="cf-free">💡 500만 원 이상 주문 시 현장 세팅 무료 <span>(' + fmt(FREE_SETUP - t) + '원 남음)</span></div>' : ''));
   foot.innerHTML =
-    '<div style="display:flex;flex-direction:column;gap:4px">' + sumRowsHTML({ total:t, supply:v.supply, vat:v.vat, inq }) + fs + '</div>' +
-    '<button type="button" class="cf-go" id="cartGo">주문서 작성하기 →</button>';
+    '<div style="display:flex;flex-direction:column;gap:4px">' + sumRowsHTML({ total:t, supply:v.supply, vat:v.vat, inq, quoteOnly }) + fs + '</div>' +
+    '<button type="button" class="cf-go" id="cartGo">' + (quoteOnly ? '견적 요청 →' : '주문서 작성하기 →') + '</button>' +
+    '<button type="button" class="cf-shop" id="cartShop" data-close="cart">계속 쇼핑하기</button>';
 }
 
 /* ============================================================
@@ -1641,19 +1657,34 @@ function fmtCashno(v){ const d = digits(v).slice(0, 16); if(d.length === 11 && d
 
 function renderOrderSummary(){
   const k = kindCount(), u = unitCount(), t = grandTotal(), inq = inquiryCount();
-  $('#ofCntTxt').textContent = '총 ' + k + '종 · VAT 포함 · 1개만 사도 무료배송';
-  $('#ofTotal').textContent = fmt(t) + '원';
-  $('#ofCntTxt').title = 'VAT 포함 · 전 상품 무료배송 (1개만 사도 무료배송)';
+  const quoteOnly = k > 0 && inq === k;
+  $('#ofCntTxt').textContent = quoteOnly ? ('총 ' + k + '종 · 별도 견적 품목') : ('총 ' + k + '종 · VAT 포함 · 1개만 사도 무료배송');
+  $('#ofTotal').textContent = quoteOnly ? '별도 견적' : (fmt(t) + '원');
+  $('#ofCntTxt').title = quoteOnly ? '담당자 확인 후 별도 견적 안내' : 'VAT 포함 · 전 상품 무료배송 (1개만 사도 무료배송)';
+  const tg = $('#ofTag'); if(tg) tg.textContent = quoteOnly ? '견적 요청 금액' : '최종 결제 금액';
+  const oit = $('#oiTitleTxt'); if(oit) oit.textContent = quoteOnly ? '견적 요청 품목' : '주문 상품';
+  const ot = $('#orderTitle');
+  if(ot) ot.innerHTML = (quoteOnly ? '견적 요청서 작성' : '주문서 작성') + ' <small>온키친몰 (ON Kitchen Mall) · 시안</small>';
+  const os = $('#orderSubmit');
+  if(os){
+    os.textContent = quoteOnly ? '견적 요청 접수' : '주문서 미리보기 · 접수 완료';
+    os.setAttribute('aria-label', quoteOnly ? '견적 요청 접수' : '주문서 미리보기 / 접수 완료');
+  }
   $('#oiCnt').textContent = k;
   $('#oiQty').textContent = u;
   const fs = $('#oiFree');
   if(fs){
-    fs.classList.toggle('on', t >= FREE_SETUP);
-    fs.innerHTML = t >= FREE_SETUP
-      ? '🎉 500만 원 이상 주문 — <b>현장 무료 세팅</b> 대상'
-      : (t > 0
-        ? '💡 500만 원 이상 주문 시 현장 세팅 무료 <b class="mono">(' + fmt(FREE_SETUP - t) + '원 남음)</b>'
-        : '💡 500만 원 이상 주문 시 현장 세팅 무료');
+    if(quoteOnly){
+      fs.classList.remove('on');
+      fs.innerHTML = '💡 견적 요청 후 담당자가 확인하여 견적을 안내드립니다';
+    }else{
+      fs.classList.toggle('on', t >= FREE_SETUP);
+      fs.innerHTML = t >= FREE_SETUP
+        ? '🎉 500만 원 이상 주문 — <b>현장 무료 세팅</b> 대상'
+        : (t > 0
+          ? '💡 500만 원 이상 주문 시 현장 세팅 무료 <b class="mono">(' + fmt(FREE_SETUP - t) + '원 남음)</b>'
+          : '💡 500만 원 이상 주문 시 현장 세팅 무료');
+    }
   }
   const items = cartItems();
   const oc = $('#oiClear'); if(oc) oc.hidden = items.length === 0;
@@ -1676,7 +1707,7 @@ function renderOrderSummary(){
         '<button type="button" class="oi-del" data-del="' + id + '" aria-label="' + nm + ' 삭제">✕ 삭제</button>' +
       '</div>' +
     '</li>';
-  }).join('') + (inq ? '<li class="oi oi-inq"><div class="oi-info"><div class="oi-top"><b class="oi-name">별도 견적 품목 ' + inq + '종</b></div><div class="oi-meta"><span class="oi-unit">담당자 확인 후 안내</span></div></div></li>' : '');
+  }).join('') + (inq && !quoteOnly ? '<li class="oi oi-inq"><div class="oi-info"><div class="oi-top"><b class="oi-name">별도 견적 품목 ' + inq + '종</b></div><div class="oi-meta"><span class="oi-unit">담당자 확인 후 안내</span></div></div></li>' : '');
 }
 function openOrder(){
   if(kindCount() === 0){ toast('담은 상품이 없어요. 상품을 먼저 담아 주세요'); return; }
@@ -1749,6 +1780,7 @@ function submitOrder(){
     inq: items.filter(x => !(x.p > 0)).length, freeSetup: total >= FREE_SETUP
   };
   saveOrder(order);
+  const quoteOnly = order.inq > 0 && order.inq === order.items.length;
   qty.clear(); persistCart();
   updateBadges(); refreshGridControls();
   closeLayer('order');
@@ -1756,7 +1788,7 @@ function submitOrder(){
   renderReceipt(order, true);
   openLayer('rcpt');
   $('#fMemo').value = ''; $('#fAgree').checked = false; $('#agreeErr').classList.remove('on'); saveForm();
-  toast('주문서가 접수되었어요 (시안)');
+  toast(quoteOnly ? '견적 요청이 접수되었어요 (시안)' : '주문서가 접수되었어요 (시안)');
 }
 
 /* ============================================================
@@ -1773,7 +1805,8 @@ function taxLabel(o){
 function fmtDT(ts){ const d = new Date(ts); return d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
 function orderText(o){
   const L = [];
-  L.push('[온키친몰 (ON Kitchen Mall)] 주문 확인서 (시안)');
+  const quoteOnly = o.inq > 0 && o.inq === o.items.length;
+  L.push('[온키친몰 (ON Kitchen Mall)] ' + (quoteOnly ? '견적 요청서' : '주문 확인서') + ' (시안)');
   L.push('주문번호: ' + o.no);
   L.push('접수일시: ' + fmtDT(o.at));
   L.push('※ 사업자 등록 전 시안 주문으로 실제 결제·출고·세금계산서 발행은 이루어지지 않습니다.');
@@ -1793,7 +1826,7 @@ function orderText(o){
   L.push('[결제] ' + (PAY_LABEL[o.pay] || o.pay));
   L.push('');
   const units = o.items.reduce((s, x) => s + x.q, 0);
-  L.push('[주문 상품 ' + o.items.length + '종 · ' + units + '개]');
+  L.push('[' + (quoteOnly ? '견적 요청 품목 ' : '주문 상품 ') + o.items.length + '종 · ' + units + '개]');
   o.items.forEach((x, idx) => {
     const sl = (x.c ? x.c + ' · ' : '') + x.s;
     L.push((idx + 1) + '. ' + x.i + ' · ' + x.n + (sl ? ' (' + sl + ')' : ''));
@@ -1801,11 +1834,16 @@ function orderText(o){
     else L.push('   단가 가격 문의 × ' + x.q + '개 = 별도 견적');
   });
   L.push('');
-  L.push('공급가액: ' + fmt(o.supply) + '원');
-  L.push('부가세: ' + fmt(o.vat) + '원');
-  L.push('배송비: 무료 (전 상품 무료배송 · 1개만 사도 무료배송)');
-  L.push('합계: ' + fmt(o.total) + '원 (VAT 포함)');
-  if(o.inq) L.push('※ 별도 견적 품목 ' + o.inq + '종 포함 (담당자 확인 후 안내)');
+  if(quoteOnly){
+    L.push('배송비: 무료 (전 상품 무료배송 · 1개만 사도 무료배송)');
+    L.push('합계: 별도 견적 (담당자 확인 후 안내)');
+  }else{
+    L.push('공급가액: ' + fmt(o.supply) + '원');
+    L.push('부가세: ' + fmt(o.vat) + '원');
+    L.push('배송비: 무료 (전 상품 무료배송 · 1개만 사도 무료배송)');
+    L.push('합계: ' + fmt(o.total) + '원 (VAT 포함)');
+    if(o.inq) L.push('※ 별도 견적 품목 ' + o.inq + '종 포함 (담당자 확인 후 안내)');
+  }
   L.push(o.freeSetup ? '🎉 500만 원 이상 주문 · 현장 무료 세팅 대상' : '※ 500만 원 이상 주문 시 현장 세팅 무료');
   L.push('');
   L.push('온키친몰 (ON Kitchen Mall) · F2C 공장·물류센터 직배송 자사몰 · 🛡️ 최저가 보장');
@@ -1824,10 +1862,13 @@ function renderReceipt(o, isNew){
     '</li>';
   }).join('');
   const units = o.items.reduce((s, x) => s + x.q, 0);
+  const quoteOnly = o.inq > 0 && o.inq === o.items.length;
   $('#rcptBody').innerHTML =
     '<div class="rc-head">' +
       (isNew ? '<div class="rc-check" aria-hidden="true">✓</div>' : '') +
-      '<h2 id="rcptTitle">' + (isNew ? '주문이 접수되었습니다 <small>(시안)</small>' : '주문 확인서 <small>(시안)</small>') + '</h2>' +
+      '<h2 id="rcptTitle">' + (isNew
+        ? (quoteOnly ? '견적 요청이 접수되었습니다' : '주문이 접수되었습니다') + ' <small>(시안)</small>'
+        : (quoteOnly ? '견적 요청 확인서' : '주문 확인서') + ' <small>(시안)</small>') + '</h2>' +
       '<div class="rc-no"><small>주문번호 · ORDER NO.</small><b class="mono" id="rcptNo">' + esc(o.no) + '</b></div>' +
       '<div class="rc-at">접수일시 ' + fmtDT(o.at) + ' · 온키친몰 (ON Kitchen Mall)</div>' +
     '</div>' +
@@ -1847,14 +1888,15 @@ function renderReceipt(o, isNew){
       '<div><dt>증빙</dt><dd>' + esc(taxLabel(o)) + '</dd></div>' +
       '<div><dt>결제 방식</dt><dd>' + esc(PAY_LABEL[o.pay] || o.pay) + '</dd></div>' +
     '</dl></div>' +
-    '<div class="rc-sec rc-items"><h4>주문 상품 <small>' + o.items.length + '종 · ' + units + '개</small></h4><ul>' + items + '</ul></div>' +
-    '<div class="rc-sec rc-sums">' + sumRowsHTML(o) +
+    '<div class="rc-sec rc-items"><h4>' + (quoteOnly ? '견적 요청 품목' : '주문 상품') + ' <small>' + o.items.length + '종 · ' + units + '개</small></h4><ul>' + items + '</ul></div>' +
+    '<div class="rc-sec rc-sums">' + sumRowsHTML({ total:o.total, supply:o.supply, vat:o.vat, inq:o.inq, quoteOnly }) +
       (o.freeSetup ? '<div class="cf-free on">🎉 500만 원 이상 주문 — <b>현장 무료 세팅</b> 대상</div>' : '<div class="cf-free">💡 500만 원 이상 주문 시 현장 세팅 무료</div>') +
     '</div>' +
     '<div class="rc-text" id="rcTextWrap" hidden><label for="rcTextArea">주문 내역 텍스트</label><textarea id="rcTextArea" readonly rows="10"></textarea><p>길게 눌러 <b>전체 선택 → 복사</b> 하여 카톡·문자·이메일로 보내세요.</p></div>';
   $('#rcTextArea').value = orderText(o);
   const tw = $('#rcTextWrap'); if(tw) tw.hidden = true;
   $('#rcptCopy').hidden = false;
+  $('#rcptCopy').textContent = quoteOnly ? '📋 견적 요청 내역 텍스트 복사' : '📋 주문 내역 텍스트 복사';
   $('#rcptText').hidden = false;
   $('#rcptText').textContent = '텍스트로 보기';
   $('#rcptClose').textContent = isNew ? '쇼핑 계속하기' : '닫기';
@@ -1868,7 +1910,7 @@ function renderHistory(){
     h += '<p>아직 접수한 주문서가 없어요. 상품을 담아 주문서를 작성해 보세요.</p></div>';
   }else{
     h += '<p>최근 ' + list.length + '건 · 눌러서 주문 확인서를 다시 볼 수 있어요.</p>';
-    h += list.map((o, idx) => '<div class="hrow"><div class="hrow-main"><div class="hrow-no mono">' + esc(o.no) + '</div><div class="hrow-meta">' + fmtDT(o.at) + ' · ' + esc(o.buyer.name) + ' · ' + o.items.length + '종 · ' + fmt(o.total) + '원</div></div>' +
+    h += list.map((o, idx) => '<div class="hrow"><div class="hrow-main"><div class="hrow-no mono">' + esc(o.no) + '</div><div class="hrow-meta">' + fmtDT(o.at) + ' · ' + esc(o.buyer.name) + ' · ' + o.items.length + '종 · ' + (o.inq > 0 && o.inq === o.items.length ? '별도 견적' : fmt(o.total) + '원') + '</div></div>' +
       '<button type="button" class="hbtn" data-hist="' + idx + '">확인서</button>' +
       '<button type="button" class="hbtn" data-hcopy="' + idx + '">복사</button></div>').join('');
     h += '</div>';
@@ -1981,7 +2023,10 @@ document.addEventListener('click', e => {
   }
 
   if(t.closest('#rcptCopy')){
-    if(rcptMode === 'order' && rcptOrder) copyText(orderText(rcptOrder), '주문 내역 텍스트를 복사했어요');
+    if(rcptMode === 'order' && rcptOrder){
+      const qo = rcptOrder.inq > 0 && rcptOrder.inq === rcptOrder.items.length;
+      copyText(orderText(rcptOrder), qo ? '견적 요청 내역을 복사했어요' : '주문 내역 텍스트를 복사했어요');
+    }
     return;
   }
   if(t.closest('#rcptText')){
