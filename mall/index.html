@@ -1823,7 +1823,7 @@ function renderCart(keepScroll){
     else clr.hidden = false;
   }
   if(!items.length){
-    body.innerHTML = '<div class="cempty"><div class="cempty-i" aria-hidden="true">🛒</div><b>장바구니가 비어 있어요</b><p>온키친몰의 6,738종 주방 설비·규격표를 담아 보세요.<br>전 상품 무료배송 (1개만 사도 무료배송) · VAT 포함</p><button type="button" class="btn2" data-close="cart">계속 쇼핑하기</button></div>';
+    body.innerHTML = '<div class="cempty"><div class="cempty-i" aria-hidden="true">🛒</div><b>장바구니가 비어 있어요</b><p>온키친몰의 ' + fmt(TOTAL) + '종 주방설비·주방용품을 담아 보세요.<br>전 상품 무료배송 (1개만 사도 무료배송) · VAT 포함</p><button type="button" class="btn2" data-close="cart">계속 쇼핑하기</button></div>';
     foot.innerHTML = ''; foot.hidden = true;
     return;
   }
